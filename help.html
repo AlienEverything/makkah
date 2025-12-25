@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المساعدة والدعم - مكة المكرمة</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f8f8f5 0%, #e8e8e0 100%);
+            color: #2c2c2c;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(26, 77, 46, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-nav {
+            font-size: 28px;
+            font-weight: 700;
+            color: #d4af37;
+            font-family: 'Amiri', serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        .lang-toggle-nav, .back-btn {
+            background: #d4af37;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            color: #0a1e0f;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        /* Hero */
+        .hero {
+            height: 50vh;
+            background: linear-gradient(135deg, #1a4d2e 0%, #2d7a4b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: -80px auto 0;
+            padding: 0 50px 100px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Main Content */
+        .help-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* Contact Form */
+        .contact-section {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-family: 'Amiri', serif;
+            font-size: 36px;
+            color: #1a4d2e;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            color: #666;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #1a4d2e;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #1a4d2e, #2d7a4b);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(26, 77, 46, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Contact Info & FAQ */
+        .info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card h3 {
+            font-family: 'Amiri', serif;
+            font-size: 28px;
+            color: #1a4d2e;
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, #f9f9f9, #ffffff);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-icon {
+            font-size: 30px;
+            width: 50px;
+            text-align: center;
+        }
+
+        .contact-details {
+            flex: 1;
+        }
+
+        .contact-details strong {
+            display: block;
+            color: #1a4d2e;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .contact-details span {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* FAQ */
+        .faq-item {
+            margin-bottom: 20px;
+        }
+
+        .faq-question {
+            background: linear-gradient(135deg, #1a4d2e, #2d7a4b);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            transform: translateX(5px);
+        }
+
+        .faq-question.active {
+            border-radius: 12px 12px 0 0;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #f9f9f9;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .faq-answer.active {
+            max-height: 300px;
+        }
+
+        .faq-answer-content {
+            padding: 20px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Messages List */
+        .messages-section {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            margin-top: 40px;
+            grid-column: 1 / -1;
+        }
+
+        .messages-section h2 {
+            font-family: 'Amiri', serif;
+            font-size: 36px;
+            color: #1a4d2e;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .message-item {
+            background: linear-gradient(135deg, #f9f9f9, #ffffff);
+            border-left: 4px solid #d4af37;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .message-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .message-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .message-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a4d2e, #2d7a4b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .message-details h4 {
+            color: #1a4d2e;
+            font-size: 18px;
+            margin-bottom: 3px;
+        }
+
+        .message-details span {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .message-subject {
+            background: rgba(26, 77, 46, 0.1);
+            color: #1a4d2e;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .message-body {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .message-reply {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 3px solid #d4af37;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .message-reply strong {
+            color: #d4af37;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .no-messages {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .no-messages-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            color: #0a1e0f;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 600;
+            animation: slideDown 0.5s ease;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .container {
+                padding: 0 20px 50px;
+            }
+
+            .help-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-section,
+            .info-card,
+            .messages-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-nav" data-ar="مكة المكرمة" data-en="Holy Makkah">مكة المكرمة</div>
+        <div class="nav-links">
+            <button class="back-btn" onclick="goBack()">
+                <span data-ar="← رجوع" data-en="← Back">← رجوع</span>
+            </button>
+            <a href="home.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+            <a href="about.html" data-ar="عن مكة" data-en="About">عن مكة</a>
+            <a href="holy-sites.html" data-ar="المواقع المقدسة" data-en="Holy Sites">المواقع المقدسة</a>
+            <a href="gallery.html" data-ar="المعرض" data-en="Gallery">المعرض</a>
+            <a href="visit-info.html" data-ar="معلومات الزيارة" data-en="Visit Info">معلومات الزيارة</a>
+            <a href="team.html" data-ar="الفريق" data-en="Team">الفريق</a>
+            <a href="help.html" data-ar="المساعدة" data-en="Help">المساعدة</a>
+            <button class="lang-toggle-nav" onclick="toggleLanguage()">
+                <span class="lang-text">English</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div>
+            <h1 data-ar="المساعدة والدعم" data-en="Help & Support">المساعدة والدعم</h1>
+            <p data-ar="نحن هنا لمساعدتك! تواصل معنا وسنرد عليك في أقرب وقت" data-en="We're here to help! Contact us and we'll reply as soon as possible">
+                نحن هنا لمساعدتك! تواصل معنا وسنرد عليك في أقرب وقت
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="help-content">
+            <!-- Contact Form -->
+            <div class="contact-section">
+                <h2 class="section-title" data-ar="أرسل لنا رسالة" data-en="Send Us a Message">أرسل لنا رسالة</h2>
+                <p class="section-subtitle" data-ar="املأ النموذج أدناه وسنرد عليك خلال 24 ساعة" data-en="Fill out the form below and we'll respond within 24 hours">
+                    املأ النموذج أدناه وسنرد عليك خلال 24 ساعة
+                </p>
+
+                <div class="success-message" id="successMessage">
+                    <span data-ar="✓ تم إرسال رسالتك بنجاح! سنتواصل معك قريباً" data-en="✓ Your message was sent successfully! We'll contact you soon">
+                        ✓ تم إرسال رسالتك بنجاح! سنتواصل معك قريباً
+                    </span>
+                </div>
+
+                <form id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</label>
+                        <input type="text" id="name" required placeholder="">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+                        <input type="email" id="email" required placeholder="example@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-ar="الموضوع" data-en="Subject">الموضوع</label>
+                        <select id="subject" required>
+                            <option value="" data-ar="اختر الموضوع..." data-en="Select subject...">اختر الموضوع...</option>
+                            <option value="general" data-ar="استفسار عام" data-en="General Inquiry">استفسار عام</option>
+                            <option value="booking" data-ar="حجز فندق" data-en="Hotel Booking">حجز فندق</option>
+                            <option value="visit" data-ar="معلومات زيارة" data-en="Visit Info">معلومات زيارة</option>
+                            <option value="technical" data-ar="مشكلة تقنية" data-en="Technical Issue">مشكلة تقنية</option>
+                            <option value="feedback" data-ar="ملاحظات واقتراحات" data-en="Feedback">ملاحظات واقتراحات</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-ar="الرسالة" data-en="Message">الرسالة</label>
+                        <textarea id="message" required placeholder=""></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Info & FAQ -->
+            <div class="info-section">
+                <!-- Contact Info -->
+                <div class="info-card">
+                    <h3 data-ar="معلومات الاتصال" data-en="Contact Information">معلومات الاتصال</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <strong data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</strong>
+                            <span>info@makkah-guide.com</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-details">
+                            <strong data-ar="الهاتف" data-en="Phone">الهاتف</strong>
+                            <span>+966 12 345 6789</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <strong data-ar="العنوان" data-en="Address">العنوان</strong>
+                            <span data-ar="مكة المكرمة، المملكة العربية السعودية" data-en="Makkah, Saudi Arabia">مكة المكرمة، المملكة العربية السعودية</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">⏰</div>
+                        <div class="contact-details">
+                            <strong data-ar="ساعات العمل" data-en="Working Hours">ساعات العمل</strong>
+                            <span data-ar="متاح 24/7" data-en="Available 24/7">متاح 24/7</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ -->
+                <div class="info-card">
+                    <h3 data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</h3>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span data-ar="كيف يمكنني حجز فندق؟" data-en="How can I book a hotel?">كيف يمكنني حجز فندق؟</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content" data-ar="يمكنك حجز الفنادق من خلال قسم 'معلومات الزيارة' أو الاتصال بنا مباشرة. نوفر معلومات عن أفضل الفنادق القريبة من الحرم مع الأسعار والتقييمات." data-en="You can book hotels through the 'Visit Info' section or contact us directly. We provide information about the best hotels near the Haram with prices and ratings.">
+                                يمكنك حجز الفنادق من خلال قسم "معلومات الزيارة" أو الاتصال بنا مباشرة. نوفر معلومات عن أفضل الفنادق القريبة من الحرم مع الأسعار والتقييمات.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span data-ar="ما هي أفضل أوقات الزيارة؟" data-en="What are the best times to visit?">ما هي أفضل أوقات الزيارة؟</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content" data-ar="أفضل الأوقات هي بعد صلاة الفجر وقبل المغرب لتجنب الحرارة العالية والازدحام. شهر رمضان المبارك وموسم الحج من أكثر الأوقات ازدحاماً." data-en="The best times are after Fajr prayer and before Maghrib to avoid high heat and crowds. Ramadan and Hajj season are the busiest times.">
+                                أفضل الأوقات هي بعد صلاة الفجر وقبل المغرب لتجنب الحرارة العالية والازدحام. شهر رمضان المبارك وموسم الحج من أكثر الأوقات ازدحاماً.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span data-ar="هل هناك مواقف سيارات متاحة؟" data-en="Are parking spaces available?">هل هناك مواقف سيارات متاحة؟</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content" data-ar="نعم، تتوفر العديد من المواقف حول الحرم بسعات مختلفة وأسعار مناسبة. راجع قسم 'معلومات الزيارة' للحصول على تفاصيل كاملة عن المواقف." data-en="Yes, many parking areas are available around the Haram with different capacities and reasonable prices. Check the 'Visit Info' section for complete parking details.">
+                                نعم، تتوفر العديد من المواقف حول الحرم بسعات مختلفة وأسعار مناسبة. راجع قسم "معلومات الزيارة" للحصول على تفاصيل كاملة عن المواقف.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages List -->
+        <div class="messages-section">
+            <h2 data-ar="الرسائل المستلمة" data-en="Received Messages">الرسائل المستلمة</h2>
+            <div id="messagesList"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = localStorage.getItem('language') || 'ar';
+        let navigationHistory = JSON.parse(localStorage.getItem('navHistory') || '[]');
+        let messages = JSON.parse(localStorage.getItem('messages') || '[]');
+
+        // Sample messages for demonstration
+        const sampleMessages = [
+            {
+                id: 1,
+                name: 'أحمد محمد',
+                email: 'ahmed@example.com',
+                subject: 'استفسار عام',
+                message: 'أريد معرفة المزيد عن أفضل الفنادق بالقرب من الحرم المكي الشريف',
+                date: '2024-12-20',
+                reply: 'شكراً لتواصلك معنا! يمكنك الاطلاع على قسم معلومات الزيارة حيث ستجد قائمة شاملة بأفضل الفنادق مع التقييمات والأسعار. يمكننا أيضاً مساعدتك في الحجز.'
+            },
+            {
+                id: 2,
+                name: 'فاطمة علي',
+                email: 'fatima@example.com',
+                subject: 'معلومات زيارة',
+                message: 'ما هي أفضل الأوقات لزيارة الحرم خلال شهر رمضان؟',
+                date: '2024-12-19',
+                reply: 'أفضل الأوقات خلال رمضان هي بعد صلاة الفجر وقبل الإفطار حيث يكون الازدحام أقل. ننصح بالحضور مبكراً للصلوات الخمس لضمان الحصول على مكان.'
+            }
+        ];
+
+        window.addEventListener('load', () => {
+            if (currentLang === 'en') toggleLanguage();
+            updateNavHistory();
+            // Load sample messages if no messages exist
+            if (messages.length === 0) {
+                messages = sampleMessages;
+                localStorage.setItem('messages', JSON.stringify(messages));
+            }
+            displayMessages();
+        });
+
+        function updateNavHistory() {
+            const currentPage = window.location.pathname.split('/').pop();
+            if (navigationHistory[navigationHistory.length - 1] !== currentPage) {
+                navigationHistory.push(currentPage);
+                localStorage.setItem('navHistory', JSON.stringify(navigationHistory));
+            }
+        }
+
+        function goBack() {
+            if (navigationHistory.length > 1) {
+                navigationHistory.pop();
+                const previousPage = navigationHistory[navigationHistory.length - 1];
+                localStorage.setItem('navHistory', JSON.stringify(navigationHistory));
+                window.location.href = previousPage;
+            } else {
+                window.history.back();
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.documentElement;
+            
+            if (currentLang === 'en') {
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                document.querySelector('.lang-text').textContent = 'العربية';
+            } else {
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                document.querySelector('.lang-text').textContent = 'English';
+            }
+            
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = el.getAttribute(`data-${currentLang}`);
+                } else if (el.tagName === 'OPTION') {
+                    el.textContent = el.getAttribute(`data-${currentLang}`);
+                } else {
+                    el.textContent = el.getAttribute(`data-${currentLang}`);
+                }
+            });
+            
+            localStorage.setItem('language', currentLang);
+            displayMessages(); // Refresh messages display
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            const newMessage = {
+                id: Date.now(),
+                name,
+                email,
+                subject: document.getElementById('subject').options[document.getElementById('subject').selectedIndex].text,
+                message,
+                date: new Date().toISOString().split('T')[0],
+                reply: null
+            };
+            
+            messages.unshift(newMessage);
+            localStorage.setItem('messages', JSON.stringify(messages));
+            
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('active');
+            setTimeout(() => successMsg.classList.remove('active'), 5000);
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+            
+            // Refresh messages list
+            displayMessages();
+        }
+
+        function displayMessages() {
+            const container = document.getElementById('messagesList');
+            
+            if (messages.length === 0) {
+                container.innerHTML = `
+                    <div class="no-messages">
+                        <div class="no-messages-icon">📭</div>
+                        <p>${currentLang === 'ar' ? 'لا توجد رسائل بعد' : 'No messages yet'}</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = messages.map(msg => `
+                <div class="message-item">
+                    <div class="message-header">
+                        <div class="message-info">
+                            <div class="message-avatar">👤</div>
+                            <div class="message-details">
+                                <h4>${msg.name}</h4>
+                                <span>${msg.date}</span>
+                            </div>
+                        </div>
+                        <div class="message-subject">${msg.subject}</div>
+                    </div>
+                    <div class="message-body">${msg.message}</div>
+                    ${msg.reply ? `
+                        <div class="message-reply">
+                            <strong>${currentLang === 'ar' ? '✓ رد الفريق:' : '✓ Team Reply:'}</strong>
+                            <p>${msg.reply}</p>
+                        </div>
+                    ` : `
+                        <div style="color: #d4af37; font-weight: 600; font-size: 14px;">
+                            ${currentLang === 'ar' ? '⏳ في انتظار الرد...' : '⏳ Awaiting reply...'}
+                        </div>
+                    `}
+                </div>
+            `).join('');
+        }
+
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const isActive = answer.classList.contains('active');
+            
+            // Close all FAQs
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('active'));
+            document.querySelectorAll('.faq-question').forEach(q => q.classList.remove('active'));
+            
+            // Open clicked FAQ if it wasn't active
+            if (!isActive) {
+                answer.classList.add('active');
+                element.classList.add('active');
+            }
+        }
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.message-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

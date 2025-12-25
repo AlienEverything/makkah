@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المعرض - مكة المكرمة</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo-nav {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Amiri', serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        .lang-toggle-nav, .back-btn {
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            color: #0a0a0a;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* Header */
+        .gallery-header {
+            padding: 150px 50px 80px;
+            text-align: center;
+            background: linear-gradient(135deg, #1a4d2e, #0a1e0f);
+        }
+
+        .gallery-header h1 {
+            font-family: 'Amiri', serif;
+            font-size: 60px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gallery-header p {
+            font-size: 20px;
+            color: #ccc;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .filter-tab:hover, .filter-tab.active {
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            color: #0a0a0a;
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        /* Gallery Container */
+        .gallery-container {
+            padding: 50px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* Masonry Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.4);
+        }
+
+        .gallery-item img,
+        .gallery-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img,
+        .gallery-item:hover video {
+            transform: scale(1.1);
+        }
+
+        /* Tall items for variation */
+        .gallery-item.tall {
+            grid-row: span 2;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h3 {
+            font-size: 22px;
+            color: #d4af37;
+            margin-bottom: 8px;
+        }
+
+        .gallery-overlay p {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .video-indicator {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(212, 175, 55, 0.9);
+            color: #0a0a0a;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 3000;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            animation: zoomIn 0.4s ease;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .lightbox-content img,
+        .lightbox-content video {
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 15px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: rgba(212, 175, 55, 0.9);
+            border: none;
+            color: #0a0a0a;
+            font-size: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            background: #f4d03f;
+            transform: rotate(90deg);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(212, 175, 55, 0.9);
+            border: none;
+            color: #0a0a0a;
+            font-size: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-nav:hover {
+            background: #f4d03f;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .lightbox-prev {
+            left: -80px;
+        }
+
+        .lightbox-next {
+            right: -80px;
+        }
+
+        .lightbox-info {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .lightbox-info h3 {
+            font-size: 24px;
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .lightbox-info p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Video Section */
+        .video-section {
+            background: linear-gradient(135deg, #1a4d2e, #0a1e0f);
+            padding: 80px 50px;
+            margin: 50px 0;
+        }
+
+        .video-section h2 {
+            font-family: 'Amiri', serif;
+            font-size: 45px;
+            text-align: center;
+            color: #d4af37;
+            margin-bottom: 50px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .video-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.3);
+        }
+
+        .video-card video {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .video-card-info {
+            padding: 20px;
+        }
+
+        .video-card-info h3 {
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .video-card-info p {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .gallery-header {
+                padding: 120px 20px 60px;
+            }
+
+            .gallery-header h1 {
+                font-size: 40px;
+            }
+
+            .gallery-container {
+                padding: 30px 20px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lightbox-nav {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+
+            .lightbox-prev {
+                left: 10px;
+            }
+
+            .lightbox-next {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-nav" data-ar="مكة المكرمة" data-en="Holy Makkah">مكة المكرمة</div>
+        <div class="nav-links">
+            <button class="back-btn" onclick="goBack()">
+                <span data-ar="← رجوع" data-en="← Back">← رجوع</span>
+            </button>
+            <a href="home.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+            <a href="about.html" data-ar="عن مكة" data-en="About">عن مكة</a>
+            <a href="holy-sites.html" data-ar="المواقع المقدسة" data-en="Holy Sites">المواقع المقدسة</a>
+            <a href="gallery.html" data-ar="المعرض" data-en="Gallery">المعرض</a>
+            <a href="visit-info.html" data-ar="معلومات الزيارة" data-en="Visit Info">معلومات الزيارة</a>
+            <a href="team.html" data-ar="الفريق" data-en="Team">الفريق</a>
+            <a href="help.html" data-ar="المساعدة" data-en="Help">المساعدة</a>
+            <button class="lang-toggle-nav" onclick="toggleLanguage()">
+                <span class="lang-text">English</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="gallery-header">
+        <h1 data-ar="المعرض المرئي" data-en="Visual Gallery">المعرض المرئي</h1>
+        <p data-ar="صور وفيديوهات مذهلة من مكة المكرمة - استمتع برحلة بصرية عبر أقدس الأماكن" data-en="Stunning photos and videos from Makkah - Enjoy a visual journey through the holiest places">
+            صور وفيديوهات مذهلة من مكة المكرمة - استمتع برحلة بصرية عبر أقدس الأماكن
+        </p>
+        <div class="filter-tabs">
+            <button class="filter-tab active" onclick="filterGallery('all')" data-ar="الكل" data-en="All">الكل</button>
+            <button class="filter-tab" onclick="filterGallery('kaaba')" data-ar="الكعبة" data-en="Kaaba">الكعبة</button>
+            <button class="filter-tab" onclick="filterGallery('haram')" data-ar="الحرم" data-en="Haram">الحرم</button>
+            <button class="filter-tab" onclick="filterGallery('aerial')" data-ar="جوية" data-en="Aerial">جوية</button>
+            <button class="filter-tab" onclick="filterGallery('night')" data-ar="ليلية" data-en="Night">ليلية</button>
+        </div>
+    </div>
+
+    <!-- Photo Gallery -->
+    <div class="gallery-container">
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Kaaba Photos -->
+            <div class="gallery-item tall" data-category="kaaba" onclick="openLightbox(0)">
+                <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=800" alt="الكعبة المشرفة">
+                <div class="gallery-overlay">
+                    <h3 data-ar="الكعبة المشرفة" data-en="Holy Kaaba">الكعبة المشرفة</h3>
+                    <p data-ar="بيت الله الحرام في قلب مكة" data-en="The House of Allah in the heart of Makkah">بيت الله الحرام في قلب مكة</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="haram aerial" onclick="openLightbox(1)">
+                <img src="https://images.unsplash.com/photo-1564769625392-651b6a268e18?w=800" alt="المسجد الحرام">
+                <div class="gallery-overlay">
+                    <h3 data-ar="المسجد الحرام من السماء" data-en="Masjid al-Haram from Above">المسجد الحرام من السماء</h3>
+                    <p data-ar="منظر جوي للحرم المكي الشريف" data-en="Aerial view of the Grand Mosque">منظر جوي للحرم المكي الشريف</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="haram night" onclick="openLightbox(2)">
+                <img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?w=800" alt="الحرم ليلاً">
+                <div class="gallery-overlay">
+                    <h3 data-ar="الحرم المكي ليلاً" data-en="Grand Mosque at Night">الحرم المكي ليلاً</h3>
+                    <p data-ar="جمال الحرم تحت ضوء القمر" data-en="The beauty of the Haram under moonlight">جمال الحرم تحت ضوء القمر</p>
+                </div>
+            </div>
+
+            <div class="gallery-item tall" data-category="kaaba night" onclick="openLightbox(3)">
+                <img src="https://images.unsplash.com/photo-1591605241419-5ed2e3e8d979?w=800" alt="الكعبة ليلاً">
+                <div class="gallery-overlay">
+                    <h3 data-ar="الكعبة في الليل" data-en="Kaaba at Night">الكعبة في الليل</h3>
+                    <p data-ar="منظر ساحر للكعبة المشرفة" data-en="Enchanting view of the Holy Kaaba">منظر ساحر للكعبة المشرفة</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="haram" onclick="openLightbox(4)">
+                <img src="https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?w=800" alt="داخل الحرم">
+                <div class="gallery-overlay">
+                    <h3 data-ar="داخل الحرم المكي" data-en="Inside the Grand Mosque">داخل الحرم المكي</h3>
+                    <p data-ar="الأروقة الفخمة للمسجد الحرام" data-en="The magnificent corridors of Masjid al-Haram">الأروقة الفخمة للمسجد الحرام</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="aerial" onclick="openLightbox(5)">
+                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800" alt="مكة من السماء">
+                <div class="gallery-overlay">
+                    <h3 data-ar="مكة المكرمة من السماء" data-en="Makkah from the Sky">مكة المكرمة من السماء</h3>
+                    <p data-ar="منظر بانورامي للمدينة المقدسة" data-en="Panoramic view of the Holy City">منظر بانورامي للمدينة المقدسة</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="haram" onclick="openLightbox(6)">
+                <img src="https://images.unsplash.com/photo-1590859808308-3d2d9c515b1a?w=800" alt="أبواب الحرم">
+                <div class="gallery-overlay">
+                    <h3 data-ar="أبواب الحرم المكي" data-en="Gates of the Grand Mosque">أبواب الحرم المكي</h3>
+                    <p data-ar="العمارة الإسلامية الفخمة" data-en="Magnificent Islamic architecture">العمارة الإسلامية الفخمة</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="kaaba" onclick="openLightbox(7)">
+                <img src="https://images.unsplash.com/photo-1569680871300-1e4704db4de0?w=800" alt="الطواف">
+                <div class="gallery-overlay">
+                    <h3 data-ar="الطواف حول الكعبة" data-en="Tawaf Around Kaaba">الطواف حول الكعبة</h3>
+                    <p data-ar="مشهد روحاني للمؤمنين يطوفون" data-en="Spiritual scene of believers circumambulating">مشهد روحاني للمؤمنين يطوفون</p>
+                </div>
+            </div>
+
+            <div class="gallery-item tall" data-category="night aerial" onclick="openLightbox(8)">
+                <img src="https://images.unsplash.com/photo-1591604129742-927e3f8880ed?w=800" alt="الحرم ليلاً من السماء">
+                <div class="gallery-overlay">
+                    <h3 data-ar="الحرم ليلاً من الأعلى" data-en="Haram at Night from Above">الحرم ليلاً من الأعلى</h3>
+                    <p data-ar="إضاءة رائعة للمسجد الحرام" data-en="Stunning illumination of the Grand Mosque">إضاءة رائعة للمسجد الحرام</p>
+                </div>
+            </div>
+
+            <div class="gallery-item video-item" data-category="haram" onclick="openLightbox(9)">
+                <video muted loop>
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                </video>
+                <div class="video-indicator">▶ فيديو</div>
+                <div class="gallery-overlay">
+                    <h3 data-ar="جولة في الحرم المكي" data-en="Tour of Grand Mosque">جولة في الحرم المكي</h3>
+                    <p data-ar="فيديو يستعرض جمال الحرم" data-en="Video showcasing the beauty of the Haram">فيديو يستعرض جمال الحرم</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Section -->
+    <div class="video-section">
+        <h2 data-ar="مقاطع فيديو مميزة" data-en="Featured Videos">مقاطع فيديو مميزة</h2>
+        <div class="video-grid">
+            <div class="video-card">
+                <video controls poster="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=600">
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                </video>
+                <div class="video-card-info">
+                    <h3 data-ar="الكعبة المشرفة - فيديو عالي الجودة" data-en="Holy Kaaba - HD Video">الكعبة المشرفة - فيديو عالي الجودة</h3>
+                    <p data-ar="استمتع بمشاهدة الكعبة بجودة عالية الوضوح" data-en="Enjoy watching the Kaaba in high definition">استمتع بمشاهدة الكعبة بجودة عالية الوضوح</p>
+                </div>
+            </div>
+            <div class="video-card">
+                <video controls poster="https://images.unsplash.com/photo-1564769625392-651b6a268e18?w=600">
+                    <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+                </video>
+                <div class="video-card-info">
+                    <h3 data-ar="جولة جوية حول الحرم" data-en="Aerial Tour Around Haram">جولة جوية حول الحرم</h3>
+                    <p data-ar="منظر بانورامي 360 درجة للحرم المكي" data-en="360-degree panoramic view of the Grand Mosque">منظر بانورامي 360 درجة للحرم المكي</p>
+                </div>
+            </div>
+            <div class="video-card">
+                <video controls poster="https://images.unsplash.com/photo-1564769625905-50e93615e769?w=600">
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                </video>
+                <div class="video-card-info">
+                    <h3 data-ar="صلاة الفجر في الحرم" data-en="Fajr Prayer in Haram">صلاة الفجر في الحرم</h3>
+                    <p data-ar="لحظات روحانية من صلاة الفجر" data-en="Spiritual moments from Fajr prayer">لحظات روحانية من صلاة الفجر</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">×</button>
+            <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">‹</button>
+            <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">›</button>
+            <div id="lightboxMedia"></div>
+            <div class="lightbox-info">
+                <h3 id="lightboxTitle"></h3>
+                <p id="lightboxDescription"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = localStorage.getItem('language') || 'ar';
+        let navigationHistory = JSON.parse(localStorage.getItem('navHistory') || '[]');
+        let currentLightboxIndex = 0;
+        let currentFilter = 'all';
+
+        const galleryItems = [
+            { category: 'kaaba', src: 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=1200', titleAr: 'الكعبة المشرفة', titleEn: 'Holy Kaaba', descAr: 'بيت الله الحرام في قلب مكة المكرمة، قبلة المسلمين في جميع أنحاء العالم', descEn: 'The House of Allah in the heart of Makkah, Qibla for Muslims worldwide', type: 'image' },
+            { category: 'haram aerial', src: 'https://images.unsplash.com/photo-1564769625392-651b6a268e18?w=1200', titleAr: 'المسجد الحرام من السماء', titleEn: 'Masjid al-Haram from Above', descAr: 'منظر جوي مذهل للمسجد الحرام يُظهر روعة العمارة الإسلامية', descEn: 'Stunning aerial view of the Grand Mosque showcasing Islamic architecture', type: 'image' },
+            { category: 'haram night', src: 'https://images.unsplash.com/photo-1564769625905-50e93615e769?w=1200', titleAr: 'الحرم المكي ليلاً', titleEn: 'Grand Mosque at Night', descAr: 'جمال الحرم الساحر تحت أضواء الليل، مشهد لا يُنسى', descEn: 'The enchanting beauty of the Haram under night lights, an unforgettable scene', type: 'image' },
+            { category: 'kaaba night', src: 'https://images.unsplash.com/photo-1591605241419-5ed2e3e8d979?w=1200', titleAr: 'الكعبة في الليل', titleEn: 'Kaaba at Night', descAr: 'منظر ساحر للكعبة المشرفة مضاءة في الليل', descEn: 'Enchanting view of the Holy Kaaba illuminated at night', type: 'image' },
+            { category: 'haram', src: 'https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?w=1200', titleAr: 'داخل الحرم المكي', titleEn: 'Inside the Grand Mosque', descAr: 'الأروقة الفخمة والعمارة الرائعة داخل المسجد الحرام', descEn: 'The magnificent corridors and beautiful architecture inside Masjid al-Haram', type: 'image' },
+            { category: 'aerial', src: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1200', titleAr: 'مكة المكرمة من السماء', titleEn: 'Makkah from the Sky', descAr: 'منظر بانورامي شامل للمدينة المقدسة وما حولها', descEn: 'Comprehensive panoramic view of the Holy City and surroundings', type: 'image' },
+            { category: 'haram', src: 'https://images.unsplash.com/photo-1590859808308-3d2d9c515b1a?w=1200', titleAr: 'أبواب الحرم المكي', titleEn: 'Gates of the Grand Mosque', descAr: 'تصميم معماري إسلامي فريد لأبواب المسجد الحرام', descEn: 'Unique Islamic architectural design of the Grand Mosque gates', type: 'image' },
+            { category: 'kaaba', src: 'https://images.unsplash.com/photo-1569680871300-1e4704db4de0?w=1200', titleAr: 'الطواف حول الكعبة', titleEn: 'Tawaf Around Kaaba', descAr: 'مشهد روحاني للمؤمنين وهم يطوفون حول بيت الله الحرام', descEn: 'Spiritual scene of believers circumambulating the House of Allah', type: 'image' },
+            { category: 'night aerial', src: 'https://images.unsplash.com/photo-1591604129742-927e3f8880ed?w=1200', titleAr: 'الحرم ليلاً من الأعلى', titleEn: 'Haram at Night from Above', descAr: 'إضاءة رائعة تُبرز جمال المسجد الحرام في الليل', descEn: 'Stunning illumination highlighting the beauty of the Grand Mosque at night', type: 'image' },
+            { category: 'haram', src: 'https://www.w3schools.com/html/mov_bbb.mp4', titleAr: 'جولة في الحرم المكي', titleEn: 'Tour of Grand Mosque', descAr: 'فيديو شامل يستعرض معالم وجمال المسجد الحرام', descEn: 'Comprehensive video showcasing the landmarks and beauty of the Grand Mosque', type: 'video' }
+        ];
+
+        window.addEventListener('load', () => {
+            if (currentLang === 'en') toggleLanguage();
+            updateNavHistory();
+            // Auto-play videos on hover
+            document.querySelectorAll('.video-item video').forEach(video => {
+                video.parentElement.addEventListener('mouseenter', () => video.play());
+                video.parentElement.addEventListener('mouseleave', () => video.pause());
+            });
+        });
+
+        function updateNavHistory() {
+            const currentPage = window.location.pathname.split('/').pop();
+            if (navigationHistory[navigationHistory.length - 1] !== currentPage) {
+                navigationHistory.push(currentPage);
+                localStorage.setItem('navHistory', JSON.stringify(navigationHistory));
+            }
+        }
+
+        function goBack() {
+            if (navigationHistory.length > 1) {
+                navigationHistory.pop();
+                const previousPage = navigationHistory[navigationHistory.length - 1];
+                localStorage.setItem('navHistory', JSON.stringify(navigationHistory));
+                window.location.href = previousPage;
+            } else {
+                window.history.back();
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.documentElement;
+            
+            if (currentLang === 'en') {
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                document.querySelector('.lang-text').textContent = 'العربية';
+            } else {
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                document.querySelector('.lang-text').textContent = 'English';
+            }
+            
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+            
+            localStorage.setItem('language', currentLang);
+        }
+
+        function filterGallery(category) {
+            currentFilter = category;
+            const items = document.querySelectorAll('.gallery-item');
+            const tabs = document.querySelectorAll('.filter-tab');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category.includes(category)) {
+                    item.style.display = 'block';
+                    setTimeout(() => item.style.animation = 'fadeIn 0.6s ease', 10);
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            const item = galleryItems[index];
+            const lightbox = document.getElementById('lightbox');
+            const media = document.getElementById('lightboxMedia');
+            
+            if (item.type === 'video') {
+                media.innerHTML = `<video controls autoplay src="${item.src}"></video>`;
+            } else {
+                media.innerHTML = `<img src="${item.src}" alt="${item.titleAr}">`;
+            }
+            
+            document.getElementById('lightboxTitle').textContent = currentLang === 'ar' ? item.titleAr : item.titleEn;
+            document.getElementById('lightboxDescription').textContent = currentLang === 'ar' ? item.descAr : item.descEn;
+            
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function navigateLightbox(direction) {
+            currentLightboxIndex = (currentLightboxIndex + direction + galleryItems.length) % galleryItems.length;
+            openLightbox(currentLightboxIndex);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox.classList.contains('active')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') navigateLightbox(-1);
+                if (e.key === 'ArrowRight') navigateLightbox(1);
+            }
+        });
+
+        // Close on outside click
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox') closeLightbox();
+        });
+    </script>
+</body>
+</html>

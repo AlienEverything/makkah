@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكة المكرمة - الصفحة الرئيسية</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&family=Playfair+Display:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 15px 50px;
+            background: rgba(10, 10, 10, 0.95);
+        }
+
+        .logo-nav {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Amiri', serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #d4af37, #f4d03f);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-toggle-nav {
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            color: #0a0a0a;
+            transition: all 0.3s ease;
+        }
+
+        .lang-toggle-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: #d4af37;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 30, 15, 0.9), rgba(26, 77, 46, 0.8)), 
+                        url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=1920') center/cover;
+            animation: zoomIn 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes zoomIn {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 20px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-icon {
+            font-size: 120px;
+            margin-bottom: 30px;
+            display: inline-block;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.6);
+        }
+
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: 80px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #d4af37, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: shimmerText 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmerText {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .hero p {
+            font-size: 24px;
+            color: #e0e0e0;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 18px 45px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            color: #0a0a0a;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.6);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid #d4af37;
+        }
+
+        .cta-secondary:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-5px);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid #d4af37;
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            background: #d4af37;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            animation: scrollDot 2s infinite;
+        }
+
+        @keyframes scrollDot {
+            0% { top: 10px; opacity: 1; }
+            100% { top: 30px; opacity: 0; }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 50px;
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+            position: relative;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect fill="none" stroke="%23d4af37" stroke-width="0.5" opacity="0.1" width="100" height="100"/></svg>');
+            opacity: 0.3;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title h2 {
+            font-family: 'Amiri', serif;
+            font-size: 50px;
+            background: linear-gradient(135deg, #ffffff, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #aaa;
+            font-size: 18px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card {
+            background: linear-gradient(145deg, rgba(26, 77, 46, 0.3), rgba(10, 30, 15, 0.3));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .feature-card p {
+            color: #ccc;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* Video Section */
+        .video-section {
+            padding: 100px 50px;
+            background: #0a0a0a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.5) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-btn {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #0a0a0a;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.7);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 80px 50px;
+            background: linear-gradient(135deg, #1a4d2e 0%, #0a1e0f 100%);
+            border-top: 2px solid #d4af37;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 50px;
+            font-weight: 900;
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-label {
+            color: #e0e0e0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Footer CTA */
+        .footer-cta {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            text-align: center;
+        }
+
+        .footer-cta h2 {
+            font-family: 'Amiri', serif;
+            font-size: 45px;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-cta p {
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-icon {
+                font-size: 80px;
+            }
+
+            .section-title h2 {
+                font-size: 35px;
+            }
+
+            .features, .video-section, .footer-cta {
+                padding: 60px 20px;
+            }
+        }
+
+        /* RTL Support */
+        [dir="ltr"] .logo-nav {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo-nav" data-ar="مكة المكرمة" data-en="Holy Makkah">مكة المكرمة</div>
+        <div class="nav-links">
+            <button class="back-btn" onclick="goBack()">
+                <span data-ar="← رجوع" data-en="← Back">← رجوع</span>
+            </button>
+            <a href="home.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+            <a href="about.html" data-ar="عن مكة" data-en="About">عن مكة</a>
+            <a href="holy-sites.html" data-ar="المواقع المقدسة" data-en="Holy Sites">المواقع المقدسة</a>
+            <a href="gallery.html" data-ar="المعرض" data-en="Gallery">المعرض</a>
+            <a href="visit-info.html" data-ar="معلومات الزيارة" data-en="Visit Info">معلومات الزيارة</a>
+            <a href="team.html" data-ar="الفريق" data-en="Team">الفريق</a>
+            <a href="help.html" data-ar="المساعدة" data-en="Help">المساعدة</a>
+            <button class="lang-toggle-nav" onclick="toggleLanguage()">
+                <span class="lang-text">English</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-icon">🕋</div>
+            <h1 data-ar="مكة المكرمة" data-en="Holy Makkah">مكة المكرمة</h1>
+            <p data-ar="مهد الإسلام والقلب النابض للعالم الإسلامي - اكتشف التاريخ والثقافة والروحانية" data-en="The Birthplace of Islam & Heart of the Muslim World - Discover History, Culture & Spirituality">
+                مهد الإسلام والقلب النابض للعالم الإسلامي - اكتشف التاريخ والثقافة والروحانية
+            </p>
+            <div class="hero-buttons">
+                <a href="about.html" class="cta-btn cta-primary">
+                    <span data-ar="اكتشف المزيد" data-en="Discover More">اكتشف المزيد</span>
+                </a>
+                <a href="gallery.html" class="cta-btn cta-secondary">
+                    <span data-ar="شاهد المعرض" data-en="View Gallery">شاهد المعرض</span>
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-title">
+            <h2 data-ar="استكشف مكة المكرمة" data-en="Explore Makkah">استكشف مكة المكرمة</h2>
+            <p data-ar="رحلة روحانية عبر أقدس الأماكن في الإسلام" data-en="A Spiritual Journey Through Islam's Holiest Places">رحلة روحانية عبر أقدس الأماكن في الإسلام</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card" onclick="location.href='holy-sites.html'">
+                <div class="feature-icon">🕌</div>
+                <h3 data-ar="المسجد الحرام" data-en="Masjid al-Haram">المسجد الحرام</h3>
+                <p data-ar="أكبر مسجد في العالم ومنزل الكعبة المشرفة، قبلة المسلمين في جميع أنحاء العالم" data-en="The largest mosque in the world and home to the Holy Kaaba, the Qibla for Muslims worldwide">
+                    أكبر مسجد في العالم ومنزل الكعبة المشرفة، قبلة المسلمين في جميع أنحاء العالم
+                </p>
+            </div>
+            <div class="feature-card" onclick="location.href='about.html'">
+                <div class="feature-icon">📜</div>
+                <h3 data-ar="التاريخ العريق" data-en="Rich History">التاريخ العريق</h3>
+                <p data-ar="تاريخ يمتد لآلاف السنين، من زمن النبي إبراهيم إلى يومنا هذا" data-en="A history spanning thousands of years, from the time of Prophet Ibrahim to present day">
+                    تاريخ يمتد لآلاف السنين، من زمن النبي إبراهيم إلى يومنا هذا
+                </p>
+            </div>
+            <div class="feature-card" onclick="location.href='visit-info.html'">
+                <div class="feature-icon">🏨</div>
+                <h3 data-ar="خدمات متميزة" data-en="Premium Services">خدمات متميزة</h3>
+                <p data-ar="فنادق فاخرة، مواصلات حديثة، وخدمات على أعلى مستوى للحجاج والزوار" data-en="Luxury hotels, modern transportation, and top-tier services for pilgrims and visitors">
+                    فنادق فاخرة، مواصلات حديثة، وخدمات على أعلى مستوى للحجاج والزوار
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+        <div class="section-title">
+            <h2 data-ar="شاهد مكة من السماء" data-en="Makkah From Above">شاهد مكة من السماء</h2>
+            <p data-ar="جولة بانورامية مذهلة للحرم المكي الشريف" data-en="A stunning panoramic tour of the Grand Mosque">جولة بانورامية مذهلة للحرم المكي الشريف</p>
+        </div>
+        <div class="video-container">
+            <video loop muted poster="https://images.unsplash.com/photo-1564769625392-651b6a268e18?w=1200">
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay" id="videoOverlay">
+                <div class="play-btn" onclick="playVideo()">▶</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">2.5M+</div>
+                <div class="stat-label" data-ar="زائر يومياً" data-en="Daily Visitors">زائر يومياً</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">400K+</div>
+                <div class="stat-label" data-ar="متر مربع" data-en="Square Meters">متر مربع</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1400+</div>
+                <div class="stat-label" data-ar="سنة من التاريخ" data-en="Years of History">سنة من التاريخ</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100+</div>
+                <div class="stat-label" data-ar="دولة تزور سنوياً" data-en="Countries Visit Yearly">دولة تزور سنوياً</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="footer-cta">
+        <h2 data-ar="ابدأ رحلتك الروحانية اليوم" data-en="Begin Your Spiritual Journey Today">ابدأ رحلتك الروحانية اليوم</h2>
+        <p data-ar="اكتشف المزيد عن مكة المكرمة ومعالمها التاريخية والدينية" data-en="Discover more about Makkah and its historical and religious landmarks">
+            اكتشف المزيد عن مكة المكرمة ومعالمها التاريخية والدينية
+        </p>
+        <div class="hero-buttons">
+            <a href="holy-sites.html" class="cta-btn cta-primary">
+                <span data-ar="المواقع المقدسة" data-en="Holy Sites">المواقع المقدسة</span>
+            </a>
+            <a href="help.html" class="cta-btn cta-secondary">
+                <span data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</span>
+            </a>
+        </div>
+    </section>
+
+    <script>
+        let currentLang = localStorage.getItem('language') || 'ar';
+        let navigationHistory = JSON.parse(localStorage.getItem('navHistory') || '[]');
+
+        // Initialize page
+        window.addEventListener('load', () => {
+            if (currentLang === 'en') {
+                toggleLanguage();
+            }
+            
+            // Add current page to history
+            const currentPage = window.location.pathname.split('/').pop();
+            if (!navigationHistory.includes(currentPage)) {
+                navigationHistory.push(currentPage);
+                localStorage.setItem('navHistory', JSON.stringify(navigationHistory));
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Back button functionality
+        function goBack() {
+            if (navigationHistory.length > 1) {
+                navigationHistory.pop(); // Remove current page
+                const previousPage = navigationHistory[navigationHistory.length - 1];
+                localStorage.setItem('navHistory', JSON.stringify(navigationHistory));
+                window.location.href = previousPage;
+            } else {
+                window.history.back();
+            }
+        }
+
+        // Language Toggle
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.documentElement;
+            
+            if (currentLang === 'en') {
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                document.querySelector('.lang-text').textContent = 'العربية';
+            } else {
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                document.querySelector('.lang-text').textContent = 'English';
+            }
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                if (el.tagName === 'INPUT') {
+                    el.placeholder = el.getAttribute(`data-${currentLang}`);
+                } else {
+                    el.textContent = el.getAttribute(`data-${currentLang}`);
+                }
+            });
+            
+            localStorage.setItem('language', currentLang);
+        }
+
+        // Play Video
+        function playVideo() {
+            const video = document.querySelector('video');
+            const overlay = document.getElementById('videoOverlay');
+            video.play();
+            overlay.style.display = 'none';
+            video.controls = true;
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease-out';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .stat-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

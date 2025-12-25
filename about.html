@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عن مكة المكرمة - التاريخ والأهمية</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f5f5f0;
+            color: #2c2c2c;
+            overflow-x: hidden;
+        }
+
+        /* Navigation - Same as home */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(26, 77, 46, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-nav {
+            font-size: 28px;
+            font-weight: 700;
+            color: #d4af37;
+            font-family: 'Amiri', serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        .lang-toggle-nav, .back-btn {
+            background: #d4af37;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            color: #0a1e0f;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .lang-toggle-nav:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            height: 60vh;
+            background: linear-gradient(rgba(10, 30, 15, 0.7), rgba(26, 77, 46, 0.8)),
+                        url('https://images.unsplash.com/photo-1564769625905-50e93615e769?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(transparent, #f5f5f0);
+        }
+
+        .hero-banner h1 {
+            font-family: 'Amiri', serif;
+            font-size: 70px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-banner p {
+            font-size: 22px;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Content Container */
+        .content-container {
+            max-width: 1200px;
+            margin: -50px auto 0;
+            padding: 0 50px 100px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* History Timeline */
+        .timeline {
+            background: white;
+            border-radius: 30px;
+            padding: 60px;
+            margin-bottom: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #d4af37;
+        }
+
+        .timeline-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .timeline-title h2 {
+            font-family: 'Amiri', serif;
+            font-size: 45px;
+            color: #1a4d2e;
+            margin-bottom: 15px;
+        }
+
+        .timeline-title .decorative-line {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #d4af37, #f4d03f);
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 50px;
+            position: relative;
+            animation: slideIn 0.8s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .timeline-date {
+            min-width: 150px;
+            font-family: 'Amiri', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #d4af37;
+            text-align: right;
+            padding-top: 5px;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding: 25px;
+            background: linear-gradient(135deg, #f9f9f9, #ffffff);
+            border-left: 4px solid #1a4d2e;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-content h3 {
+            font-size: 24px;
+            color: #1a4d2e;
+            margin-bottom: 15px;
+        }
+
+        .timeline-content p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* Significance Grid */
+        .significance-section {
+            background: white;
+            border-radius: 30px;
+            padding: 60px;
+            margin-bottom: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .significance-section h2 {
+            font-family: 'Amiri', serif;
+            font-size: 45px;
+            color: #1a4d2e;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .significance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .significance-card {
+            background: linear-gradient(135deg, #1a4d2e, #2d7a4b);
+            padding: 40px;
+            border-radius: 20px;
+            color: white;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .significance-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2), transparent);
+            transition: all 0.6s ease;
+            transform: scale(0);
+        }
+
+        .significance-card:hover::before {
+            transform: scale(1);
+        }
+
+        .significance-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(26, 77, 46, 0.4);
+        }
+
+        .significance-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .significance-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #d4af37;
+        }
+
+        .significance-card p {
+            line-height: 1.8;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        /* Facts Section */
+        .facts-section {
+            background: linear-gradient(135deg, #1a4d2e, #0a1e0f);
+            border-radius: 30px;
+            padding: 60px;
+            color: white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .facts-section h2 {
+            font-family: 'Amiri', serif;
+            font-size: 45px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #d4af37;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .fact-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .fact-item:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: #d4af37;
+            transform: scale(1.05);
+        }
+
+        .fact-number {
+            font-size: 50px;
+            font-weight: 900;
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .fact-label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                gap: 15px;
+                font-size: 13px;
+            }
+
+            .hero-banner h1 {
+                font-size: 40px;
+            }
+
+            .hero-banner p {
+                font-size: 16px;
+            }
+
+            .content-container {
+                padding: 0 20px 50px;
+            }
+
+            .timeline, .significance-section, .facts-section {
+                padding: 30px 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+            }
+
+            .timeline-date {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-nav" data-ar="مكة المكرمة" data-en="Holy Makkah">مكة المكرمة</div>
+        <div class="nav-links">
+            <button class="back-btn" onclick="goBack()">
+                <span data-ar="← رجوع" data-en="← Back">← رجوع</span>
+            </button>
+            <a href="home.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+            <a href="about.html" data-ar="عن مكة" data-en="About">عن مكة</a>
+            <a href="holy-sites.html" data-ar="المواقع المقدسة" data-en="Holy Sites">المواقع المقدسة</a>
+            <a href="gallery.html" data-ar="المعرض" data-en="Gallery">المعرض</a>
+            <a href="visit-info.html" data-ar="معلومات الزيارة" data-en="Visit Info">معلومات الزيارة</a>
+            <a href="team.html" data-ar="الفريق" data-en="Team">الفريق</a>
+            <a href="help.html" data-ar="المساعدة" data-en="Help">المساعدة</a>
+            <button class="lang-toggle-nav" onclick="toggleLanguage()">
+                <span class="lang-text">English</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+        <div>
+            <h1 data-ar="عن مكة المكرمة" data-en="About Holy Makkah">عن مكة المكرمة</h1>
+            <p data-ar="قصة المدينة المقدسة عبر العصور - من النبي إبراهيم إلى يومنا هذا" data-en="The Story of the Holy City Through the Ages - From Prophet Ibrahim to Today">
+                قصة المدينة المقدسة عبر العصور - من النبي إبراهيم إلى يومنا هذا
+            </p>
+        </div>
+    </div>
+
+    <div class="content-container">
+        <!-- Timeline Section -->
+        <div class="timeline">
+            <div class="timeline-title">
+                <h2 data-ar="التاريخ العريق" data-en="Rich History">التاريخ العريق</h2>
+                <div class="decorative-line"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date" data-ar="2000 ق.م" data-en="2000 BC">2000 ق.م</div>
+                <div class="timeline-content">
+                    <h3 data-ar="بناء الكعبة المشرفة" data-en="Building of the Holy Kaaba">بناء الكعبة المشرفة</h3>
+                    <p data-ar="بناها النبي إبراهيم وابنه إسماعيل عليهما السلام بأمر من الله، لتكون أول بيت وضع للناس وقبلة المسلمين إلى يوم الدين" data-en="Built by Prophet Ibrahim and his son Ismail (peace be upon them) by the command of Allah, to be the first house established for mankind and the Qibla for Muslims until the Day of Judgment">
+                        بناها النبي إبراهيم وابنه إسماعيل عليهما السلام بأمر من الله، لتكون أول بيت وضع للناس وقبلة المسلمين إلى يوم الدين
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date" data-ar="570 م" data-en="570 AD">570 م</div>
+                <div class="timeline-content">
+                    <h3 data-ar="مولد النبي محمد ﷺ" data-en="Birth of Prophet Muhammad ﷺ">مولد النبي محمد ﷺ</h3>
+                    <p data-ar="ولد خاتم الأنبياء والمرسلين في مكة المكرمة في عام الفيل، ليبعث بالرسالة الإسلامية التي غيرت مجرى التاريخ" data-en="The seal of prophets and messengers was born in Makkah in the Year of the Elephant, to be sent with the Islamic message that changed the course of history">
+                        ولد خاتم الأنبياء والمرسلين في مكة المكرمة في عام الفيل، ليبعث بالرسالة الإسلامية التي غيرت مجرى التاريخ
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date" data-ar="610 م" data-en="610 AD">610 م</div>
+                <div class="timeline-content">
+                    <h3 data-ar="نزول الوحي" data-en="Revelation Begins">نزول الوحي</h3>
+                    <p data-ar="في غار حراء بمكة، نزل الوحي الأول على النبي محمد ﷺ، وبدأت رحلة الإسلام التي انتشرت في أرجاء المعمورة" data-en="In Cave Hira in Makkah, the first revelation came to Prophet Muhammad ﷺ, beginning the journey of Islam that spread across the world">
+                        في غار حراء بمكة، نزل الوحي الأول على النبي محمد ﷺ، وبدأت رحلة الإسلام التي انتشرت في أرجاء المعمورة
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date" data-ar="630 م" data-en="630 AD">630 م</div>
+                <div class="timeline-content">
+                    <h3 data-ar="فتح مكة" data-en="Conquest of Makkah">فتح مكة</h3>
+                    <p data-ar="عاد النبي ﷺ إلى مكة فاتحاً، وطهّر الكعبة من الأصنام، وأعلن العفو العام عن أهل مكة في موقف تاريخي خالد" data-en="The Prophet ﷺ returned to Makkah victoriously, purified the Kaaba from idols, and declared general amnesty for the people of Makkah in an immortal historical moment">
+                        عاد النبي ﷺ إلى مكة فاتحاً، وطهّر الكعبة من الأصنام، وأعلن العفو العام عن أهل مكة في موقف تاريخي خالد
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date" data-ar="القرن 21" data-en="21st Century">القرن 21</div>
+                <div class="timeline-content">
+                    <h3 data-ar="التطور الحديث" data-en="Modern Development">التطور الحديث</h3>
+                    <p data-ar="شهدت مكة تطوراً عمرانياً هائلاً، مع الحفاظ على قدسيتها وتاريخها، لتستقبل ملايين الحجاج والمعتمرين بأحدث الخدمات والمرافق" data-en="Makkah witnessed tremendous urban development while preserving its sanctity and history, to receive millions of pilgrims with the latest services and facilities">
+                        شهدت مكة تطوراً عمرانياً هائلاً، مع الحفاظ على قدسيتها وتاريخها، لتستقبل ملايين الحجاج والمعتمرين بأحدث الخدمات والمرافق
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Significance Section -->
+        <div class="significance-section">
+            <h2 data-ar="الأهمية الدينية والروحانية" data-en="Religious & Spiritual Significance">الأهمية الدينية والروحانية</h2>
+            <div class="significance-grid">
+                <div class="significance-card">
+                    <div class="significance-icon">🕋</div>
+                    <h3 data-ar="قبلة المسلمين" data-en="Qibla for Muslims">قبلة المسلمين</h3>
+                    <p data-ar="يتجه إليها 1.8 مليار مسلم في صلواتهم خمس مرات يومياً من كل أنحاء العالم، مما يجعلها المركز الروحي للإسلام" data-en="1.8 billion Muslims face it in their prayers five times daily from all over the world, making it the spiritual center of Islam">
+                        يتجه إليها 1.8 مليار مسلم في صلواتهم خمس مرات يومياً من كل أنحاء العالم، مما يجعلها المركز الروحي للإسلام
+                    </p>
+                </div>
+                <div class="significance-card">
+                    <div class="significance-icon">🧭</div>
+                    <h3 data-ar="ركن الحج" data-en="Pillar of Hajj">ركن الحج</h3>
+                    <p data-ar="الحج إلى مكة هو الركن الخامس من أركان الإسلام، وفريضة على كل مسلم قادر مرة في العمر" data-en="Hajj to Makkah is the fifth pillar of Islam, obligatory for every capable Muslim once in a lifetime">
+                        الحج إلى مكة هو الركن الخامس من أركان الإسلام، وفريضة على كل مسلم قادر مرة في العمر
+                    </p>
+                </div>
+                <div class="significance-card">
+                    <div class="significance-icon">✨</div>
+                    <h3 data-ar="البلد الحرام" data-en="The Sacred City">البلد الحرام</h3>
+                    <p data-ar="أرض مقدسة حرّم الله فيها القتال والصيد، وجعلها مكاناً آمناً ومباركاً للعبادة والتقرب إلى الله" data-en="A sacred land where Allah forbade fighting and hunting, making it a safe and blessed place for worship and drawing closer to Allah">
+                        أرض مقدسة حرّم الله فيها القتال والصيد، وجعلها مكاناً آمناً ومباركاً للعبادة والتقرب إلى الله
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Facts Section -->
+        <div class="facts-section">
+            <h2 data-ar="حقائق مثيرة عن مكة" data-en="Fascinating Facts About Makkah">حقائق مثيرة عن مكة</h2>
+            <div class="facts-grid">
+                <div class="fact-item">
+                    <div class="fact-number">277</div>
+                    <div class="fact-label" data-ar="متر - ارتفاع برج الساعة" data-en="Meters - Clock Tower Height">متر - ارتفاع برج الساعة</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-number">4M+</div>
+                    <div class="fact-label" data-ar="حاج سنوياً" data-en="Pilgrims Annually">حاج سنوياً</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-number">400K</div>
+                    <div class="fact-label" data-ar="متر مربع - مساحة المسجد" data-en="Square Meters - Mosque Area">متر مربع - مساحة المسجد</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-number">1400+</div>
+                    <div class="fact-label" data-ar="سنة من التاريخ" data-en="Years of History">سنة من التاريخ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = localStorage.getItem('language') || 'ar';
+        let navigationHistory = JSON.parse(localStorage.getItem('navHistory') || '[]');
+
+        // Initialize
+        window.addEventListener('load', () => {
+            if (currentLang === 'en') {
+                toggleLanguage();
+            }
+            updateNavHistory();
+        });
+
+        function updateNavHistory() {
+            const currentPage = window.location.pathname.split('/').pop();
+            if (navigationHistory[navigationHistory.length - 1] !== currentPage) {
+                navigationHistory.push(currentPage);
+                localStorage.setItem('navHistory', JSON.stringify(navigationHistory));
+            }
+        }
+
+        function goBack() {
+            if (navigationHistory.length > 1) {
+                navigationHistory.pop();
+                const previousPage = navigationHistory[navigationHistory.length - 1];
+                localStorage.setItem('navHistory', JSON.stringify(navigationHistory));
+                window.location.href = previousPage;
+            } else {
+                window.history.back();
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.documentElement;
+            
+            if (currentLang === 'en') {
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                document.querySelector('.lang-text').textContent = 'العربية';
+            } else {
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                document.querySelector('.lang-text').textContent = 'English';
+            }
+            
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+            
+            localStorage.setItem('language', currentLang);
+        }
+
+        // Scroll animations
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideIn 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item, .significance-card, .fact-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

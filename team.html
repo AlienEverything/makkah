@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفريق - مكة المكرمة</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0a1e0f 0%, #1a4d2e 50%, #0a1e0f 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo-nav {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Amiri', serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        .lang-toggle-nav, .back-btn {
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            color: #0a0a0a;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* Hero Section */
+        .team-hero {
+            padding: 150px 50px 80px;
+            text-align: center;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23d4af37" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,101.3C1248,85,1344,75,1392,69.3L1440,64L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>') no-repeat top;
+        }
+
+        .team-hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: 60px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff, #d4af37, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .team-hero p {
+            font-size: 22px;
+            color: #e0e0e0;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .team-hero .subtitle {
+            font-size: 18px;
+            color: #d4af37;
+            font-weight: 600;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 50px;
+        }
+
+        /* Leader Section */
+        .leader-section {
+            margin-bottom: 80px;
+        }
+
+        .leader-title {
+            text-align: center;
+            font-size: 42px;
+            color: #d4af37;
+            font-family: 'Amiri', serif;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .leader-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+
+        .leader-card {
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.2), rgba(26, 77, 46, 0.3));
+            backdrop-filter: blur(10px);
+            border: 2px solid #d4af37;
+            border-radius: 30px;
+            padding: 60px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 30px 80px rgba(212, 175, 55, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInScale 1s ease;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .leader-card::before {
+            content: '';
+        }
+
+        .leader-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .leader-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+            flex-shrink: 0;
+        }
+
+        .leader-info {
+            flex: 1;
+        }
+
+        .leader-info h2 {
+            font-size: 36px;
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-family: 'Amiri', serif;
+        }
+
+        .leader-info .english-name {
+            font-size: 24px;
+            color: #f4d03f;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .leader-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            color: #0a0a0a;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .leader-info p {
+            color: #e0e0e0;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* Team Members Section */
+        .members-section {
+            margin-top: 80px;
+        }
+
+        .members-title {
+            text-align: center;
+            font-size: 42px;
+            color: #d4af37;
+            font-family: 'Amiri', serif;
+            margin-bottom: 60px;
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .member-card {
+            background: linear-gradient(145deg, rgba(26, 77, 46, 0.4), rgba(10, 30, 15, 0.4));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease;
+            animation-fill-mode: backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .member-card:nth-child(1) { animation-delay: 0.1s; }
+        .member-card:nth-child(2) { animation-delay: 0.2s; }
+        .member-card:nth-child(3) { animation-delay: 0.3s; }
+        .member-card:nth-child(4) { animation-delay: 0.4s; }
+        .member-card:nth-child(5) { animation-delay: 0.5s; }
+        .member-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .member-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .member-card:hover::before {
+            opacity: 1;
+        }
+
+        .member-card:hover {
+            transform: translateY(-15px);
+            border-color: #d4af37;
+            box-shadow: 0 25px 60px rgba(212, 175, 55, 0.4);
+        }
+
+        .member-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a4d2e, #2d7a4b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            margin: 0 auto 25px;
+            border: 3px solid #d4af37;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .member-card:hover .member-avatar {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .member-name {
+            font-size: 26px;
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .member-role {
+            font-size: 16px;
+            color: #f4d03f;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* Project Info */
+        .project-info {
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.2), rgba(26, 77, 46, 0.3));
+            backdrop-filter: blur(10px);
+            border: 2px solid #d4af37;
+            border-radius: 25px;
+            padding: 40px;
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .project-info h3 {
+            font-family: 'Amiri', serif;
+            font-size: 32px;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .project-info p {
+            font-size: 18px;
+            color: #e0e0e0;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .team-hero {
+                padding: 120px 20px 60px;
+            }
+
+            .team-hero h1 {
+                font-size: 40px;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .leader-card {
+                padding: 40px 25px;
+            }
+
+            .leader-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .leader-avatar {
+                width: 150px;
+                height: 150px;
+                font-size: 60px;
+            }
+
+            .members-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-nav" data-ar="مكة المكرمة" data-en="Holy Makkah">مكة المكرمة</div>
+        <div class="nav-links">
+            <button class="back-btn" onclick="goBack()">
+                <span data-ar="← رجوع" data-en="← Back">← رجوع</span>
+            </button>
+            <a href="home.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+            <a href="about.html" data-ar="عن مكة" data-en="About">عن مكة</a>
+            <a href="holy-sites.html" data-ar="المواقع المقدسة" data-en="Holy Sites">المواقع المقدسة</a>
+            <a href="gallery.html" data-ar="المعرض" data-en="Gallery">المعرض</a>
+            <a href="visit-info.html" data-ar="معلومات الزيارة" data-en="Visit Info">معلومات الزيارة</a>
+            <a href="team.html" data-ar="الفريق" data-en="Team">الفريق</a>
+            <a href="help.html" data-ar="المساعدة" data-en="Help">المساعدة</a>
+            <button class="lang-toggle-nav" onclick="toggleLanguage()">
+                <span class="lang-text">English</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="team-hero">
+        <h1 data-ar="فريق المشروع" data-en="Project Team">فريق المشروع</h1>
+        <p data-ar="مجموعة متميزة من الطلاب عملت بجد لتقديم هذا المشروع الرائع" data-en="A distinguished group of students who worked hard to present this amazing project">
+            مجموعة متميزة من الطلاب عملت بجد لتقديم هذا المشروع الرائع
+        </p>
+        <p class="subtitle" data-ar="مشروع تقنية المعلومات والاتصالات (ICT)" data-en="Information and Communication Technology (ICT) Project">
+            مشروع تقنية المعلومات والاتصالات (ICT)
+        </p>
+    </div>
+
+    <div class="container">
+        <!-- Leader Section -->
+        <div class="leader-section">
+            <h2 class="leader-title" data-ar="قائد الفريق" data-en="Team Leader">قائد الفريق</h2>
+            <div class="leader-card">
+                <div class="leader-content">
+                    <div class="leader-avatar">👨‍💼</div>
+                    <div class="leader-info">
+                        <h2 data-ar="حسن حمزة الشخص" data-en="Hassan Hamzah Alshakhs">حسن حمزة الشخص</h2>
+                        <div class="english-name">Hassan Hamzah Alshakhs</div>
+                        <div class="leader-badge" data-ar="👑 القائد | LEADER" data-en="👑 LEADER">👑 القائد | LEADER</div>
+                        <p data-ar="قاد الفريق بكفاءة عالية وتنظيم محترف، وأشرف على جميع جوانب المشروع من التخطيط والتنفيذ حتى الإنجاز النهائي. تميز بقدرته على إدارة الوقت وتوزيع المهام والتنسيق بين أعضاء الفريق لضمان تقديم عمل متميز ومتكامل." data-en="Led the team with high efficiency and professional organization, overseeing all aspects of the project from planning and execution to final completion. Distinguished by his ability to manage time, distribute tasks, and coordinate between team members to ensure delivery of outstanding and integrated work.">
+                            قاد الفريق بكفاءة عالية وتنظيم محترف، وأشرف على جميع جوانب المشروع من التخطيط والتنفيذ حتى الإنجاز النهائي. تميز بقدرته على إدارة الوقت وتوزيع المهام والتنسيق بين أعضاء الفريق لضمان تقديم عمل متميز ومتكامل.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Members Section -->
+        <div class="members-section">
+            <h2 class="members-title" data-ar="أعضاء الفريق" data-en="Team Members">أعضاء الفريق</h2>
+            <div class="members-grid">
+                <div class="member-card">
+                    <div class="member-avatar">👤</div>
+                    <div class="member-name">مرعي الرفاعي</div>
+                    <div class="member-role" data-ar="عضو الفريق" data-en="Team Member">عضو الفريق</div>
+                </div>
+
+                <div class="member-card">
+                    <div class="member-avatar">👤</div>
+                    <div class="member-name">الوليد مجرشي</div>
+                    <div class="member-role" data-ar="عضو الفريق" data-en="Team Member">عضو الفريق</div>
+                </div>
+
+                <div class="member-card">
+                    <div class="member-avatar">👤</div>
+                    <div class="member-name">حمزة الشريف</div>
+                    <div class="member-role" data-ar="عضو الفريق" data-en="Team Member">عضو الفريق</div>
+                </div>
+
+                <div class="member-card">
+                    <div class="member-avatar">👤</div>
+                    <div class="member-name">عاصم شيخ</div>
+                    <div class="member-role" data-ar="عضو الفريق" data-en="Team Member">عضو الفريق</div>
+                </div>
+
+                <div class="member-card">
+                    <div class="member-avatar">👤</div>
+                    <div class="member-name">سلمان القاضي</div>
+                    <div class="member-role" data-ar="عضو الفريق" data-en="Team Member">عضو الفريق</div>
+                </div>
+
+                <div class="member-card">
+                    <div class="member-avatar">👤</div>
+                    <div class="member-name">يونس العبيدي</div>
+                    <div class="member-role" data-ar="عضو الفريق" data-en="Team Member">عضو الفريق</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Info -->
+        <div class="project-info">
+            <h3 data-ar="عن المشروع" data-en="About the Project">عن المشروع</h3>
+            <p data-ar="هذا المشروع هو نتاج جهد جماعي متميز من فريق طموح ومبدع، حيث تم تطوير موقع إلكتروني تفاعلي وشامل عن مكة المكرمة. يتضمن الموقع معلومات تاريخية ودينية وسياحية غنية، مع تصميم عصري احترافي وتجربة مستخدم سلسة. تم العمل على هذا المشروع بروح الفريق الواحد، مع توزيع المهام بكفاءة وتنسيق محكم لضمان تقديم عمل متكامل يليق بقدسية وعظمة مكة المكرمة." data-en="This project is the result of distinguished collective effort by an ambitious and creative team, developing an interactive and comprehensive website about Makkah. The site includes rich historical, religious, and tourist information, with modern professional design and smooth user experience. Work on this project was done in team spirit, with efficient task distribution and precise coordination to ensure delivery of integrated work worthy of the sanctity and greatness of Makkah.">
+                هذا المشروع هو نتاج جهد جماعي متميز من فريق طموح ومبدع، حيث تم تطوير موقع إلكتروني تفاعلي وشامل عن مكة المكرمة. يتضمن الموقع معلومات تاريخية ودينية وسياحية غنية، مع تصميم عصري احترافي وتجربة مستخدم سلسة. تم العمل على هذا المشروع بروح الفريق الواحد، مع توزيع المهام بكفاءة وتنسيق محكم لضمان تقديم عمل متكامل يليق بقدسية وعظمة مكة المكرمة.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = localStorage.getItem('language') || 'ar';
+        let navigationHistory = JSON.parse(localStorage.getItem('navHistory') || '[]');
+
+        window.addEventListener('load', () => {
+            if (currentLang === 'en') toggleLanguage();
+            updateNavHistory();
+        });
+
+        function updateNavHistory() {
+            const currentPage = window.location.pathname.split('/').pop();
+            if (navigationHistory[navigationHistory.length - 1] !== currentPage) {
+                navigationHistory.push(currentPage);
+                localStorage.setItem('navHistory', JSON.stringify(navigationHistory));
+            }
+        }
+
+        function goBack() {
+            if (navigationHistory.length > 1) {
+                navigationHistory.pop();
+                const previousPage = navigationHistory[navigationHistory.length - 1];
+                localStorage.setItem('navHistory', JSON.stringify(navigationHistory));
+                window.location.href = previousPage;
+            } else {
+                window.history.back();
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.documentElement;
+            
+            if (currentLang === 'en') {
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                document.querySelector('.lang-text').textContent = 'العربية';
+            } else {
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                document.querySelector('.lang-text').textContent = 'English';
+            }
+            
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+            
+            localStorage.setItem('language', currentLang);
+        }
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.member-card, .leader-card, .project-info').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معلومات الزيارة - مكة المكرمة</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f8f8f5;
+            color: #2c2c2c;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(26, 77, 46, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-nav {
+            font-size: 28px;
+            font-weight: 700;
+            color: #d4af37;
+            font-family: 'Amiri', serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        .lang-toggle-nav, .back-btn {
+            background: #d4af37;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            color: #0a1e0f;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        /* Hero */
+        .hero {
+            height: 50vh;
+            background: linear-gradient(rgba(26, 77, 46, 0.8), rgba(10, 30, 15, 0.9)),
+                        url('https://images.unsplash.com/photo-1564769625905-50e93615e769?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: -80px auto 0;
+            padding: 0 50px 100px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Section */
+        .section {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #d4af37;
+        }
+
+        .section-icon {
+            font-size: 45px;
+        }
+
+        .section-title h2 {
+            font-family: 'Amiri', serif;
+            font-size: 38px;
+            color: #1a4d2e;
+        }
+
+        /* Hotels Grid */
+        .hotels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .hotel-card {
+            background: linear-gradient(145deg, #ffffff, #f9f9f9);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid #e0e0e0;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .hotel-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(26, 77, 46, 0.2);
+            border-color: #d4af37;
+        }
+
+        .hotel-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hotel-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .hotel-card:hover .hotel-image img {
+            transform: scale(1.1);
+        }
+
+        .hotel-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            color: #0a1e0f;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .hotel-content {
+            padding: 25px;
+        }
+
+        .hotel-content h3 {
+            font-size: 22px;
+            color: #1a4d2e;
+            margin-bottom: 12px;
+        }
+
+        .hotel-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: #d4af37;
+            font-size: 18px;
+        }
+
+        .rating-score {
+            background: #1a4d2e;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .hotel-distance {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .hotel-features {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .feature-tag {
+            background: rgba(26, 77, 46, 0.1);
+            color: #1a4d2e;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .hotel-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .price-tag {
+            font-size: 24px;
+            font-weight: 900;
+            color: #d4af37;
+        }
+
+        .price-tag small {
+            font-size: 14px;
+            font-weight: 400;
+            color: #666;
+        }
+
+        .book-btn {
+            background: linear-gradient(135deg, #1a4d2e, #2d7a4b);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .book-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(26, 77, 46, 0.3);
+        }
+
+        /* Parking Grid */
+        .parking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .parking-card {
+            background: linear-gradient(135deg, #1a4d2e, #2d7a4b);
+            border-radius: 20px;
+            padding: 30px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .parking-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(26, 77, 46, 0.4);
+        }
+
+        .parking-card h3 {
+            font-size: 22px;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .parking-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+        }
+
+        .info-icon {
+            font-size: 20px;
+            width: 30px;
+        }
+
+        /* Tips Section */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .tip-card {
+            background: linear-gradient(145deg, #f9f9f9, #ffffff);
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 4px solid #d4af37;
+            transition: all 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .tip-card h4 {
+            color: #1a4d2e;
+            font-size: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tip-card p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* Weather Widget */
+        .weather-widget {
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            border-radius: 20px;
+            padding: 40px;
+            color: #0a1e0f;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .weather-widget h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .weather-info {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .weather-item {
+            text-align: center;
+        }
+
+        .weather-temp {
+            font-size: 48px;
+            font-weight: 900;
+        }
+
+        .weather-desc {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .container {
+                padding: 0 20px 50px;
+            }
+
+            .section {
+                padding: 30px 20px;
+            }
+
+            .hotels-grid, .parking-grid, .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-nav" data-ar="مكة المكرمة" data-en="Holy Makkah">مكة المكرمة</div>
+        <div class="nav-links">
+            <button class="back-btn" onclick="goBack()">
+                <span data-ar="← رجوع" data-en="← Back">← رجوع</span>
+            </button>
+            <a href="home.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+            <a href="about.html" data-ar="عن مكة" data-en="About">عن مكة</a>
+            <a href="holy-sites.html" data-ar="المواقع المقدسة" data-en="Holy Sites">المواقع المقدسة</a>
+            <a href="gallery.html" data-ar="المعرض" data-en="Gallery">المعرض</a>
+            <a href="visit-info.html" data-ar="معلومات الزيارة" data-en="Visit Info">معلومات الزيارة</a>
+            <a href="team.html" data-ar="الفريق" data-en="Team">الفريق</a>
+            <a href="help.html" data-ar="المساعدة" data-en="Help">المساعدة</a>
+            <button class="lang-toggle-nav" onclick="toggleLanguage()">
+                <span class="lang-text">English</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div>
+            <h1 data-ar="معلومات الزيارة" data-en="Visit Information">معلومات الزيارة</h1>
+            <p data-ar="كل ما تحتاج معرفته لزيارة مريحة ومباركة" data-en="Everything you need for a comfortable and blessed visit">كل ما تحتاج معرفته لزيارة مريحة ومباركة</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Weather Widget -->
+        <div class="weather-widget">
+            <h3 data-ar="الطقس في مكة اليوم" data-en="Weather in Makkah Today">الطقس في مكة اليوم</h3>
+            <div class="weather-info">
+                <div class="weather-item">
+                    <div class="weather-temp">32°C</div>
+                    <div class="weather-desc" data-ar="مشمس" data-en="Sunny">مشمس</div>
+                </div>
+                <div class="weather-item">
+                    <div class="weather-temp">45%</div>
+                    <div class="weather-desc" data-ar="رطوبة" data-en="Humidity">رطوبة</div>
+                </div>
+                <div class="weather-item">
+                    <div class="weather-temp">15km/h</div>
+                    <div class="weather-desc" data-ar="الرياح" data-en="Wind">الرياح</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hotels Section -->
+        <div class="section">
+            <div class="section-title">
+                <span class="section-icon">🏨</span>
+                <h2 data-ar="فنادق مميزة قرب الحرم" data-en="Premium Hotels Near Haram">فنادق مميزة قرب الحرم</h2>
+            </div>
+            <div class="hotels-grid">
+                <div class="hotel-card">
+                    <div class="hotel-image">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600" alt="فندق برج الساعة">
+                        <div class="hotel-badge" data-ar="فخم" data-en="Luxury">فخم</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 data-ar="فندق برج الساعة" data-en="Clock Tower Hotel">فندق برج الساعة</h3>
+                        <div class="hotel-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-score">9.5</div>
+                        </div>
+                        <div class="hotel-distance">
+                            <span>📍</span>
+                            <span data-ar="50 متر من الحرم" data-en="50m from Haram">50 متر من الحرم</span>
+                        </div>
+                        <div class="hotel-features">
+                            <span class="feature-tag" data-ar="إطلالة على الحرم" data-en="Haram View">إطلالة على الحرم</span>
+                            <span class="feature-tag" data-ar="مطاعم فاخرة" data-en="Fine Dining">مطاعم فاخرة</span>
+                            <span class="feature-tag" data-ar="واي فاي مجاني" data-en="Free WiFi">واي فاي مجاني</span>
+                        </div>
+                        <div class="hotel-price">
+                            <div class="price-tag">
+                                2500 <small data-ar="ريال/ليلة" data-en="SAR/night">ريال/ليلة</small>
+                            </div>
+                            <button class="book-btn" data-ar="احجز الآن" data-en="Book Now">احجز الآن</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hotel-card">
+                    <div class="hotel-image">
+                        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600" alt="فندق هيلتون مكة">
+                        <div class="hotel-badge" data-ar="5 نجوم" data-en="5 Stars">5 نجوم</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 data-ar="فندق هيلتون مكة" data-en="Hilton Makkah Hotel">فندق هيلتون مكة</h3>
+                        <div class="hotel-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-score">9.2</div>
+                        </div>
+                        <div class="hotel-distance">
+                            <span>📍</span>
+                            <span data-ar="200 متر من الحرم" data-en="200m from Haram">200 متر من الحرم</span>
+                        </div>
+                        <div class="hotel-features">
+                            <span class="feature-tag" data-ar="مسبح" data-en="Pool">مسبح</span>
+                            <span class="feature-tag" data-ar="سبا" data-en="Spa">سبا</span>
+                            <span class="feature-tag" data-ar="مواقف مجانية" data-en="Free Parking">مواقف مجانية</span>
+                        </div>
+                        <div class="hotel-price">
+                            <div class="price-tag">
+                                1800 <small data-ar="ريال/ليلة" data-en="SAR/night">ريال/ليلة</small>
+                            </div>
+                            <button class="book-btn" data-ar="احجز الآن" data-en="Book Now">احجز الآن</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hotel-card">
+                    <div class="hotel-image">
+                        <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600" alt="فندق سويس أوتيل">
+                        <div class="hotel-badge" data-ar="توصية" data-en="Recommended">توصية</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 data-ar="فندق سويس أوتيل المقام" data-en="Swissotel Al Maqam">فندق سويس أوتيل المقام</h3>
+                        <div class="hotel-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-score">9.4</div>
+                        </div>
+                        <div class="hotel-distance">
+                            <span>📍</span>
+                            <span data-ar="متصل بالحرم" data-en="Connected to Haram">متصل بالحرم</span>
+                        </div>
+                        <div class="hotel-features">
+                            <span class="feature-tag" data-ar="إطلالة بانورامية" data-en="Panoramic View">إطلالة بانورامية</span>
+                            <span class="feature-tag" data-ar="مطعم عالمي" data-en="Int'l Restaurant">مطعم عالمي</span>
+                            <span class="feature-tag" data-ar="خدمة 24/7" data-en="24/7 Service">خدمة 24/7</span>
+                        </div>
+                        <div class="hotel-price">
+                            <div class="price-tag">
+                                2200 <small data-ar="ريال/ليلة" data-en="SAR/night">ريال/ليلة</small>
+                            </div>
+                            <button class="book-btn" data-ar="احجز الآن" data-en="Book Now">احجز الآن</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hotel-card">
+                    <div class="hotel-image">
+                        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600" alt="فندق موفنبيك">
+                        <div class="hotel-badge" data-ar="4 نجوم" data-en="4 Stars">4 نجوم</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 data-ar="فندق موفنبيك مكة" data-en="Mövenpick Makkah">فندق موفنبيك مكة</h3>
+                        <div class="hotel-rating">
+                            <div class="stars">★★★★</div>
+                            <div class="rating-score">8.9</div>
+                        </div>
+                        <div class="hotel-distance">
+                            <span>📍</span>
+                            <span data-ar="500 متر من الحرم" data-en="500m from Haram">500 متر من الحرم</span>
+                        </div>
+                        <div class="hotel-features">
+                            <span class="feature-tag" data-ar="اقتصادي" data-en="Affordable">اقتصادي</span>
+                            <span class="feature-tag" data-ar="نظيف" data-en="Clean">نظيف</span>
+                            <span class="feature-tag" data-ar="خدمة ممتازة" data-en="Great Service">خدمة ممتازة</span>
+                        </div>
+                        <div class="hotel-price">
+                            <div class="price-tag">
+                                950 <small data-ar="ريال/ليلة" data-en="SAR/night">ريال/ليلة</small>
+                            </div>
+                            <button class="book-btn" data-ar="احجز الآن" data-en="Book Now">احجز الآن</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hotel-card">
+                    <div class="hotel-image">
+                        <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=600" alt="فندق إنتركونتيننتال">
+                        <div class="hotel-badge" data-ar="فخم" data-en="Luxury">فخم</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 data-ar="فندق إنتركونتيننتال دار التوحيد" data-en="InterContinental Dar Al Tawhid">فندق إنتركونتيننتال دار التوحيد</h3>
+                        <div class="hotel-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-score">9.3</div>
+                        </div>
+                        <div class="hotel-distance">
+                            <span>📍</span>
+                            <span data-ar="100 متر من الحرم" data-en="100m from Haram">100 متر من الحرم</span>
+                        </div>
+                        <div class="hotel-features">
+                            <span class="feature-tag" data-ar="سويت فاخر" data-en="Luxury Suites">سويت فاخر</span>
+                            <span class="feature-tag" data-ar="بوفيه مفتوح" data-en="Buffet">بوفيه مفتوح</span>
+                            <span class="feature-tag" data-ar="جيم" data-en="Gym">جيم</span>
+                        </div>
+                        <div class="hotel-price">
+                            <div class="price-tag">
+                                1650 <small data-ar="ريال/ليلة" data-en="SAR/night">ريال/ليلة</small>
+                            </div>
+                            <button class="book-btn" data-ar="احجز الآن" data-en="Book Now">احجز الآن</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hotel-card">
+                    <div class="hotel-image">
+                        <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600" alt="فندق راديسون بلو">
+                        <div class="hotel-badge" data-ar="جديد" data-en="New">جديد</div>
+                    </div>
+                    <div class="hotel-content">
+                        <h3 data-ar="فندق راديسون بلو" data-en="Radisson Blu Hotel">فندق راديسون بلو</h3>
+                        <div class="hotel-rating">
+                            <div class="stars">★★★★</div>
+                            <div class="rating-score">8.8</div>
+                        </div>
+                        <div class="hotel-distance">
+                            <span>📍</span>
+                            <span data-ar="800 متر من الحرم" data-en="800m from Haram">800 متر من الحرم</span>
+                        </div>
+                        <div class="hotel-features">
+                            <span class="feature-tag" data-ar="حديث" data-en="Modern">حديث</span>
+                            <span class="feature-tag" data-ar="غرف عائلية" data-en="Family Rooms">غرف عائلية</span>
+                            <span class="feature-tag" data-ar="مكوك مجاني" data-en="Free Shuttle">مكوك مجاني</span>
+                        </div>
+                        <div class="hotel-price">
+                            <div class="price-tag">
+                                780 <small data-ar="ريال/ليلة" data-en="SAR/night">ريال/ليلة</small>
+                            </div>
+                            <button class="book-btn" data-ar="احجز الآن" data-en="Book Now">احجز الآن</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parking Section -->
+        <div class="section">
+            <div class="section-title">
+                <span class="section-icon">🅿️</span>
+                <h2 data-ar="مواقف السيارات" data-en="Parking Areas">مواقف السيارات</h2>
+            </div>
+            <div class="parking-grid">
+                <div class="parking-card">
+                    <h3 data-ar="موقف الشامية" data-en="Al Shamiya Parking">موقف الشامية</h3>
+                    <div class="parking-info">
+                        <div class="info-row">
+                            <span class="info-icon">🚗</span>
+                            <span data-ar="السعة: 5000 سيارة" data-en="Capacity: 5000 cars">السعة: 5000 سيارة</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">📍</span>
+                            <span data-ar="المسافة: 2 كم من الحرم" data-en="Distance: 2km from Haram">المسافة: 2 كم من الحرم</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">💰</span>
+                            <span data-ar="السعر: 20 ريال/ساعة" data-en="Price: 20 SAR/hour">السعر: 20 ريال/ساعة</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">🚌</span>
+                            <span data-ar="خدمة حافلات مجانية" data-en="Free shuttle service">خدمة حافلات مجانية</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">⏰</span>
+                            <span data-ar="متاح 24/7" data-en="Available 24/7">متاح 24/7</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="parking-card">
+                    <h3 data-ar="موقف جبل عمر" data-en="Jabal Omar Parking">موقف جبل عمر</h3>
+                    <div class="parking-info">
+                        <div class="info-row">
+                            <span class="info-icon">🚗</span>
+                            <span data-ar="السعة: 3500 سيارة" data-en="Capacity: 3500 cars">السعة: 3500 سيارة</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">📍</span>
+                            <span data-ar="المسافة: 500 متر من الحرم" data-en="Distance: 500m from Haram">المسافة: 500 متر من الحرم</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">💰</span>
+                            <span data-ar="السعر: 25 ريال/ساعة" data-en="Price: 25 SAR/hour">السعر: 25 ريال/ساعة</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">🔒</span>
+                            <span data-ar="موقف مؤمّن بالكامل" data-en="Fully secured parking">موقف مؤمّن بالكامل</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">♿</span>
+                            <span data-ar="مواقف لذوي الاحتياجات" data-en="Accessible parking">مواقف لذوي الاحتياجات</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="parking-card">
+                    <h3 data-ar="موقف الهجلة" data-en="Al Hijlah Parking">موقف الهجلة</h3>
+                    <div class="parking-info">
+                        <div class="info-row">
+                            <span class="info-icon">🚗</span>
+                            <span data-ar="السعة: 4200 سيارة" data-en="Capacity: 4200 cars">السعة: 4200 سيارة</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">📍</span>
+                            <span data-ar="المسافة: 1.5 كم من الحرم" data-en="Distance: 1.5km from Haram">المسافة: 1.5 كم من الحرم</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">💰</span>
+                            <span data-ar="السعر: 15 ريال/ساعة" data-en="Price: 15 SAR/hour">السعر: 15 ريال/ساعة</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">🌡️</span>
+                            <span data-ar="موقف مكيّف" data-en="Air-conditioned">موقف مكيّف</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">📱</span>
+                            <span data-ar="حجز إلكتروني متاح" data-en="Online booking available">حجز إلكتروني متاح</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="parking-card">
+                    <h3 data-ar="موقف الكعكية" data-en="Al Kakiyah Parking">موقف الكعكية</h3>
+                    <div class="parking-info">
+                        <div class="info-row">
+                            <span class="info-icon">🚗</span>
+                            <span data-ar="السعة: 6000 سيارة" data-en="Capacity: 6000 cars">السعة: 6000 سيارة</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">📍</span>
+                            <span data-ar="المسافة: 3 كم من الحرم" data-en="Distance: 3km from Haram">المسافة: 3 كم من الحرم</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">💰</span>
+                            <span data-ar="السعر: 10 ريال/ساعة" data-en="Price: 10 SAR/hour">السعر: 10 ريال/ساعة</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">🚌</span>
+                            <span data-ar="حافلات كل 10 دقائق" data-en="Buses every 10 min">حافلات كل 10 دقائق</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">📹</span>
+                            <span data-ar="مراقبة بالكاميرات" data-en="CCTV surveillance">مراقبة بالكاميرات</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="section">
+            <div class="section-title">
+                <span class="section-icon">💡</span>
+                <h2 data-ar="نصائح للزوار" data-en="Visitor Tips">نصائح للزوار</h2>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h4>🕐 <span data-ar="أفضل أوقات الزيارة" data-en="Best Visit Times">أفضل أوقات الزيارة</span></h4>
+                    <p data-ar="تجنب الأوقات الحارة (12 ظهراً - 4 مساءً). أفضل الأوقات: بعد الفجر، قبل المغرب" data-en="Avoid hot times (12 PM - 4 PM). Best times: After Fajr, before Maghrib">
+                        تجنب الأوقات الحارة (12 ظهراً - 4 مساءً). أفضل الأوقات: بعد الفجر، قبل المغرب
+                    </p>
+                </div>
+
+                <div class="tip-card">
+                    <h4>👕 <span data-ar="الملابس المناسبة" data-en="Appropriate Clothing">الملابس المناسبة</span></h4>
+                    <p data-ar="ارتدِ ملابس فضفاضة ومريحة. للرجال: إحرام أبيض. للنساء: لباس محتشم يغطي الجسم" data-en="Wear loose, comfortable clothing. Men: White Ihram. Women: Modest dress covering body">
+                        ارتدِ ملابس فضفاضة ومريحة. للرجال: إحرام أبيض. للنساء: لباس محتشم يغطي الجسم
+                    </p>
+                </div>
+
+                <div class="tip-card">
+                    <h4>💧 <span data-ar="البقاء رطباً" data-en="Stay Hydrated">البقاء رطباً</span></h4>
+                    <p data-ar="اشرب الكثير من الماء (خاصة ماء زمزم). تتوفر مبردات مياه مجانية في جميع أنحاء الحرم" data-en="Drink plenty of water (especially Zamzam). Free water coolers available throughout Haram">
+                        اشرب الكثير من الماء (خاصة ماء زمزم). تتوفر مبردات مياه مجانية في جميع أنحاء الحرم
+                    </p>
+                </div>
+
+                <div class="tip-card">
+                    <h4>📱 <span data-ar="تطبيقات مفيدة" data-en="Useful Apps">تطبيقات مفيدة</span></h4>
+                    <p data-ar="حمّل تطبيق 'توكلنا' و'اعتمرنا' للحجز والتصاريح. استخدم خرائط جوجل للتنقل" data-en="Download 'Tawakkalna' and 'Eatmarna' apps for bookings. Use Google Maps for navigation">
+                        حمّل تطبيق "توكلنا" و"اعتمرنا" للحجز والتصاريح. استخدم خرائط جوجل للتنقل
+                    </p>
+                </div>
+
+                <div class="tip-card">
+                    <h4>🎒 <span data-ar="ما يجب إحضاره" data-en="What to Bring">ما يجب إحضاره</span></h4>
+                    <p data-ar="جواز السفر، واقي شمس، نعال مريح، حقيبة صغيرة، أدوية شخصية، شاحن محمول" data-en="Passport, sunscreen, comfortable sandals, small bag, personal medicines, portable charger">
+                        جواز السفر، واقي شمس، نعال مريح، حقيبة صغيرة، أدوية شخصية، شاحن محمول
+                    </p>
+                </div>
+
+                <div class="tip-card">
+                    <h4>🚑 <span data-ar="الخدمات الطبية" data-en="Medical Services">الخدمات الطبية</span></h4>
+                    <p data-ar="عيادات طبية متاحة 24/7 داخل الحرم. رقم الطوارئ: 997. الهلال الأحمر: 911" data-en="Medical clinics available 24/7 inside Haram. Emergency: 997. Red Crescent: 911">
+                        عيادات طبية متاحة 24/7 داخل الحرم. رقم الطوارئ: 997. الهلال الأحمر: 911
+                    </p>
+                </div>
+
+                <div class="tip-card">
+                    <h4>💰 <span data-ar="العملة والدفع" data-en="Currency & Payment">العملة والدفع</span></h4>
+                    <p data-ar="العملة: الريال السعودي (SAR). معظم الأماكن تقبل البطاقات. صرافات آلية متوفرة" data-en="Currency: Saudi Riyal (SAR). Most places accept cards. ATMs widely available">
+                        العملة: الريال السعودي (SAR). معظم الأماكن تقبل البطاقات. صرافات آلية متوفرة
+                    </p>
+                </div>
+
+                <div class="tip-card">
+                    <h4>📶 <span data-ar="الاتصالات" data-en="Communications">الاتصالات</span></h4>
+                    <p data-ar="شبكة واي فاي مجانية في الحرم. يمكن شراء شرائح SIM من المطار أو المحلات" data-en="Free WiFi in Haram. SIM cards available at airport or shops">
+                        شبكة واي فاي مجانية في الحرم. يمكن شراء شرائح SIM من المطار أو المحلات
+                    </p>
+                </div>
+
+                <div class="tip-card">
+                    <h4>🍽️ <span data-ar="الطعام" data-en="Food">الطعام</span></h4>
+                    <p data-ar="مطاعم متنوعة حول الحرم. جرّب الكبسة، المندي، والمطبق. طعام حلال 100%" data-en="Diverse restaurants around Haram. Try Kabsa, Mandi, Mutabbaq. 100% Halal food">
+                        مطاعم متنوعة حول الحرم. جرّب الكبسة، المندي، والمطبق. طعام حلال 100%
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = localStorage.getItem('language') || 'ar';
+        let navigationHistory = JSON.parse(localStorage.getItem('navHistory') || '[]');
+
+        window.addEventListener('load', () => {
+            if (currentLang === 'en') toggleLanguage();
+            updateNavHistory();
+        });
+
+        function updateNavHistory() {
+            const currentPage = window.location.pathname.split('/').pop();
+            if (navigationHistory[navigationHistory.length - 1] !== currentPage) {
+                navigationHistory.push(currentPage);
+                localStorage.setItem('navHistory', JSON.stringify(navigationHistory));
+            }
+        }
+
+        function goBack() {
+            if (navigationHistory.length > 1) {
+                navigationHistory.pop();
+                const previousPage = navigationHistory[navigationHistory.length - 1];
+                localStorage.setItem('navHistory', JSON.stringify(navigationHistory));
+                window.location.href = previousPage;
+            } else {
+                window.history.back();
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.documentElement;
+            
+            if (currentLang === 'en') {
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                document.querySelector('.lang-text').textContent = 'العربية';
+            } else {
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                document.querySelector('.lang-text').textContent = 'English';
+            }
+            
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+            
+            localStorage.setItem('language', currentLang);
+        }
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 0.8s ease forwards';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.hotel-card, .parking-card, .tip-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

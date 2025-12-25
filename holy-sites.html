@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المواقع المقدسة - مكة المكرمة</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo-nav {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Amiri', serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        .lang-toggle-nav, .back-btn {
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            color: #0a0a0a;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* Hero */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(10, 30, 15, 0.7), rgba(10, 10, 10, 0.9)),
+                        url('https://images.unsplash.com/photo-1564769625905-50e93615e769?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(transparent, #0a0a0a);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: 70px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff, #d4af37, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .hero p {
+            font-size: 22px;
+            color: #e0e0e0;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Sites Grid */
+        .sites-container {
+            padding: 100px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .sites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .site-card {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.5s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .site-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .site-card:hover::before {
+            left: 100%;
+        }
+
+        .site-card:hover {
+            transform: translateY(-15px);
+            border-color: #d4af37;
+            box-shadow: 0 30px 60px rgba(212, 175, 55, 0.3);
+        }
+
+        .site-image {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .site-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .site-card:hover .site-image img {
+            transform: scale(1.1);
+        }
+
+        .site-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(transparent, rgba(10, 10, 10, 0.9));
+        }
+
+        .site-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 50px;
+            z-index: 2;
+        }
+
+        .site-content {
+            padding: 35px;
+        }
+
+        .site-content h2 {
+            font-family: 'Amiri', serif;
+            font-size: 32px;
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .site-content p {
+            color: #ccc;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .site-details {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .detail-icon {
+            font-size: 18px;
+        }
+
+        /* Featured Site (Kaaba) */
+        .featured-site {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #1a4d2e, #0a1e0f);
+            border: 2px solid #d4af37;
+        }
+
+        .featured-site .site-image {
+            height: 400px;
+        }
+
+        .featured-site .site-content h2 {
+            font-size: 45px;
+            text-shadow: 0 5px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border-radius: 30px;
+            max-width: 900px;
+            width: 100%;
+            border: 2px solid #d4af37;
+            position: relative;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(212, 175, 55, 0.2);
+            border: none;
+            color: white;
+            font-size: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: #d4af37;
+            color: #0a0a0a;
+            transform: rotate(90deg);
+        }
+
+        .modal-image {
+            height: 400px;
+            overflow: hidden;
+            border-radius: 30px 30px 0 0;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 40px;
+        }
+
+        .modal-body h2 {
+            font-family: 'Amiri', serif;
+            font-size: 40px;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .modal-body p {
+            color: #ccc;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .sites-container {
+                padding: 60px 20px;
+            }
+
+            .sites-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-site {
+                grid-column: 1;
+            }
+
+            .modal-content {
+                margin: 20px;
+            }
+
+            .modal-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-nav" data-ar="مكة المكرمة" data-en="Holy Makkah">مكة المكرمة</div>
+        <div class="nav-links">
+            <button class="back-btn" onclick="goBack()">
+                <span data-ar="← رجوع" data-en="← Back">← رجوع</span>
+            </button>
+            <a href="home.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+            <a href="about.html" data-ar="عن مكة" data-en="About">عن مكة</a>
+            <a href="holy-sites.html" data-ar="المواقع المقدسة" data-en="Holy Sites">المواقع المقدسة</a>
+            <a href="gallery.html" data-ar="المعرض" data-en="Gallery">المعرض</a>
+            <a href="visit-info.html" data-ar="معلومات الزيارة" data-en="Visit Info">معلومات الزيارة</a>
+            <a href="team.html" data-ar="الفريق" data-en="Team">الفريق</a>
+            <a href="help.html" data-ar="المساعدة" data-en="Help">المساعدة</a>
+            <button class="lang-toggle-nav" onclick="toggleLanguage()">
+                <span class="lang-text">English</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1 data-ar="المواقع المقدسة" data-en="Holy Sites">المواقع المقدسة</h1>
+            <p data-ar="اكتشف أقدس الأماكن في الإسلام - رحلة روحانية عبر معالم مكة المباركة" data-en="Discover the holiest places in Islam - A spiritual journey through Makkah's blessed landmarks">
+                اكتشف أقدس الأماكن في الإسلام - رحلة روحانية عبر معالم مكة المباركة
+            </p>
+        </div>
+    </div>
+
+    <!-- Sites Grid -->
+    <div class="sites-container">
+        <div class="sites-grid">
+            <!-- Featured: The Kaaba -->
+            <div class="site-card featured-site" onclick="openModal('kaaba')">
+                <div class="site-image">
+                    <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=1200" alt="الكعبة المشرفة">
+                    <div class="site-icon">🕋</div>
+                </div>
+                <div class="site-content">
+                    <h2 data-ar="الكعبة المشرفة" data-en="The Holy Kaaba">الكعبة المشرفة</h2>
+                    <p data-ar="بيت الله الحرام وقبلة المسلمين في جميع أنحاء العالم. بناها النبي إبراهيم وابنه إسماعيل عليهما السلام. تبلغ أبعادها 15م × 10.5م × 13م، وتُكسى بكسوة من الحرير الأسود المطرز بخيوط الذهب" data-en="The House of Allah and Qibla for Muslims worldwide. Built by Prophet Ibrahim and his son Ismail (peace be upon them). Dimensions: 15m × 10.5m × 13m, covered with black silk embroidered with gold threads">
+                        بيت الله الحرام وقبلة المسلمين في جميع أنحاء العالم. بناها النبي إبراهيم وابنه إسماعيل عليهما السلام. تبلغ أبعادها 15م × 10.5م × 13م، وتُكسى بكسوة من الحرير الأسود المطرز بخيوط الذهب
+                    </p>
+                    <div class="site-details">
+                        <div class="detail-item">
+                            <span class="detail-icon">📏</span>
+                            <span data-ar="15م × 10.5م" data-en="15m × 10.5m">15م × 10.5م</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📍</span>
+                            <span data-ar="داخل المسجد الحرام" data-en="Inside Masjid al-Haram">داخل المسجد الحرام</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">✨</span>
+                            <span data-ar="أقدس مكان في الإسلام" data-en="Holiest Place in Islam">أقدس مكان في الإسلام</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Masjid al-Haram -->
+            <div class="site-card" onclick="openModal('masjid')">
+                <div class="site-image">
+                    <img src="https://images.unsplash.com/photo-1564769625392-651b6a268e18?w=800" alt="المسجد الحرام">
+                    <div class="site-icon">🕌</div>
+                </div>
+                <div class="site-content">
+                    <h2 data-ar="المسجد الحرام" data-en="Masjid al-Haram">المسجد الحرام</h2>
+                    <p data-ar="أكبر مسجد في العالم، يحيط بالكعبة المشرفة. تبلغ مساحته 400,000 متر مربع ويستوعب أكثر من 2.5 مليون مصلٍ" data-en="The largest mosque in the world, surrounding the Holy Kaaba. Area: 400,000 square meters, capacity: over 2.5 million worshippers">
+                        أكبر مسجد في العالم، يحيط بالكعبة المشرفة. تبلغ مساحته 400,000 متر مربع ويستوعب أكثر من 2.5 مليون مصلٍ
+                    </p>
+                    <div class="site-details">
+                        <div class="detail-item">
+                            <span class="detail-icon">👥</span>
+                            <span data-ar="2.5م+ مصلي" data-en="2.5M+ Capacity">2.5م+ مصلي</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📐</span>
+                            <span data-ar="400 ألف م²" data-en="400K sqm">400 ألف م²</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mount Arafat -->
+            <div class="site-card" onclick="openModal('arafat')">
+                <div class="site-image">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800" alt="جبل عرفات">
+                    <div class="site-icon">⛰️</div>
+                </div>
+                <div class="site-content">
+                    <h2 data-ar="جبل عرفات" data-en="Mount Arafat">جبل عرفات</h2>
+                    <p data-ar="الموقف الأعظم للحج، حيث يقف الحجاج يوم التاسع من ذي الحجة. قال النبي ﷺ: 'الحج عرفة'" data-en="The greatest ritual of Hajj, where pilgrims stand on the 9th of Dhul-Hijjah. The Prophet ﷺ said: 'Hajj is Arafat'">
+                        الموقف الأعظم للحج، حيث يقف الحجاج يوم التاسع من ذي الحجة. قال النبي ﷺ: "الحج عرفة"
+                    </p>
+                    <div class="site-details">
+                        <div class="detail-item">
+                            <span class="detail-icon">🏔️</span>
+                            <span data-ar="70 متر ارتفاع" data-en="70m Height">70 متر ارتفاع</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📍</span>
+                            <span data-ar="20 كم من مكة" data-en="20km from Makkah">20 كم من مكة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cave of Hira -->
+            <div class="site-card" onclick="openModal('hira')">
+                <div class="site-image">
+                    <img src="https://images.unsplash.com/photo-1590859808308-3d2d9c515b1a?w=800" alt="غار حراء">
+                    <div class="site-icon">🏔️</div>
+                </div>
+                <div class="site-content">
+                    <h2 data-ar="غار حراء" data-en="Cave of Hira">غار حراء</h2>
+                    <p data-ar="المكان الذي نزل فيه الوحي على النبي محمد ﷺ لأول مرة. يقع على جبل النور ويبعد 4 كم عن مكة" data-en="Where revelation first came to Prophet Muhammad ﷺ. Located on Mount Noor, 4km from Makkah">
+                        المكان الذي نزل فيه الوحي على النبي محمد ﷺ لأول مرة. يقع على جبل النور ويبعد 4 كم عن مكة
+                    </p>
+                    <div class="site-details">
+                        <div class="detail-item">
+                            <span class="detail-icon">📖</span>
+                            <span data-ar="مكان نزول الوحي" data-en="First Revelation">مكان نزول الوحي</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📍</span>
+                            <span data-ar="جبل النور" data-en="Mount Noor">جبل النور</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zamzam Well -->
+            <div class="site-card" onclick="openModal('zamzam')">
+                <div class="site-image">
+                    <img src="https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?w=800" alt="بئر زمزم">
+                    <div class="site-icon">💧</div>
+                </div>
+                <div class="site-content">
+                    <h2 data-ar="بئر زمزم" data-en="Zamzam Well">بئر زمزم</h2>
+                    <p data-ar="البئر المباركة التي تفجرت لإسماعيل عليه السلام وأمه هاجر. ماؤها مبارك وله فضائل عظيمة" data-en="The blessed well that sprang for Ismail and his mother Hajar. Its water is blessed with great virtues">
+                        البئر المباركة التي تفجرت لإسماعيل عليه السلام وأمه هاجر. ماؤها مبارك وله فضائل عظيمة
+                    </p>
+                    <div class="site-details">
+                        <div class="detail-item">
+                            <span class="detail-icon">💧</span>
+                            <span data-ar="ماء مبارك" data-en="Blessed Water">ماء مبارك</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📍</span>
+                            <span data-ar="داخل الحرم" data-en="Inside Haram">داخل الحرم</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mina -->
+            <div class="site-card" onclick="openModal('mina')">
+                <div class="site-image">
+                    <img src="https://images.unsplash.com/photo-1569680871300-1e4704db4de0?w=800" alt="منى">
+                    <div class="site-icon">⛺</div>
+                </div>
+                <div class="site-content">
+                    <h2 data-ar="منى" data-en="Mina">منى</h2>
+                    <p data-ar="مدينة الخيام التي يمكث فيها الحجاج أيام التشريق. تحتوي على الجمرات الثلاث التي يرمي عندها الحجاج" data-en="The tent city where pilgrims stay during Tashreeq days. Contains the three Jamarat pillars">
+                        مدينة الخيام التي يمكث فيها الحجاج أيام التشريق. تحتوي على الجمرات الثلاث التي يرمي عندها الحجاج
+                    </p>
+                    <div class="site-details">
+                        <div class="detail-item">
+                            <span class="detail-icon">⛺</span>
+                            <span data-ar="مدينة الخيام" data-en="Tent City">مدينة الخيام</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">🎯</span>
+                            <span data-ar="الجمرات الثلاث" data-en="Three Jamarat">الجمرات الثلاث</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div class="modal-image" id="modalImage"></div>
+            <div class="modal-body">
+                <h2 id="modalTitle"></h2>
+                <p id="modalDescription"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = localStorage.getItem('language') || 'ar';
+        let navigationHistory = JSON.parse(localStorage.getItem('navHistory') || '[]');
+
+        const sitesData = {
+            kaaba: {
+                ar: {
+                    title: 'الكعبة المشرفة',
+                    description: 'بيت الله الحرام، أول بيت وضع للناس للعبادة. بناها النبي إبراهيم وابنه إسماعيل عليهما السلام بأمر من الله تعالى. تقع في قلب المسجد الحرام، وهي قبلة المسلمين في صلواتهم من جميع أنحاء العالم. تبلغ أبعادها حوالي 15 متراً × 10.5 متراً وارتفاعها 13 متراً. تُكسى بكسوة من الحرير الأسود المطرز بآيات قرآنية بخيوط الذهب. الحجر الأسود موجود في ركنها الشرقي، وهو من أحجار الجنة. يطوف المسلمون حول الكعبة سبعة أشواط في الحج والعمرة.'
+                },
+                en: {
+                    title: 'The Holy Kaaba',
+                    description: 'The House of Allah, the first house established for worship. Built by Prophet Ibrahim and his son Ismail (peace be upon them) by the command of Allah. Located in the heart of Masjid al-Haram, it is the Qibla for Muslims in their prayers worldwide. Dimensions: approximately 15m × 10.5m with a height of 13m. Covered with a black silk cloth embroidered with Quranic verses in gold thread. The Black Stone is located in its eastern corner, believed to be from Paradise. Muslims perform Tawaf (circumambulation) around the Kaaba seven times during Hajj and Umrah.'
+                },
+                image: 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=1200'
+            },
+            masjid: {
+                ar: {
+                    title: 'المسجد الحرام',
+                    description: 'أكبر وأقدس مسجد في الإسلام، يحيط بالكعبة المشرفة. تبلغ مساحته الإجمالية حوالي 400,000 متر مربع ويستوعب أكثر من 2.5 مليون مصلٍ. شهد المسجد توسعات عديدة عبر التاريخ، آخرها التوسعة السعودية الكبرى. يحتوي على 9 مآذن ضخمة، وأبراج الساعة الملكية التي يبلغ ارتفاعها 601 متر. الصلاة في المسجد الحرام تعادل 100,000 صلاة في أي مكان آخر.'
+                },
+                en: {
+                    title: 'Masjid al-Haram',
+                    description: 'The largest and holiest mosque in Islam, surrounding the Holy Kaaba. Total area: approximately 400,000 square meters with a capacity of over 2.5 million worshippers. The mosque has undergone numerous expansions throughout history, the latest being the grand Saudi expansion. Features 9 massive minarets and the Royal Clock Tower reaching 601 meters. Prayer in Masjid al-Haram equals 100,000 prayers anywhere else.'
+                },
+                image: 'https://images.unsplash.com/photo-1564769625392-651b6a268e18?w=1200'
+            },
+            arafat: {
+                ar: {
+                    title: 'جبل عرفات',
+                    description: 'يقع على بعد 20 كيلومتراً شرق مكة المكرمة، ويبلغ ارتفاعه حوالي 70 متراً. الوقوف بعرفة هو الركن الأعظم من أركان الحج، ويكون في اليوم التاسع من ذي الحجة. قال النبي ﷺ: "الحج عرفة". ألقى النبي ﷺ خطبة حجة الوداع الشهيرة على جبل عرفات. يجتمع في عرفة ملايين الحجاج من جميع أنحاء العالم في مشهد إيماني عظيم.'
+                },
+                en: {
+                    title: 'Mount Arafat',
+                    description: 'Located 20 kilometers east of Makkah, standing about 70 meters high. Standing at Arafat is the greatest pillar of Hajj, occurring on the 9th day of Dhul-Hijjah. The Prophet ﷺ said: "Hajj is Arafat". The Prophet ﷺ delivered his famous Farewell Sermon on Mount Arafat. Millions of pilgrims from around the world gather at Arafat in a magnificent scene of faith.'
+                },
+                image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1200'
+            },
+            hira: {
+                ar: {
+                    title: 'غار حراء',
+                    description: 'يقع في قمة جبل النور (جبل الإسلام) على بعد 4 كيلومترات شمال شرق مكة. في هذا الغار كان النبي محمد ﷺ يتعبد ويتأمل قبل البعثة. وفيه نزل عليه الوحي لأول مرة بواسطة جبريل عليه السلام بقوله تعالى: "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ". يبلغ طول الغار 4 أمتار وعرضه 1.75 متر. يزوره المسلمون تقديراً لأهميته التاريخية والروحانية.'
+                },
+                en: {
+                    title: 'Cave of Hira',
+                    description: 'Located at the summit of Mount Noor (Mount of Islam), 4 kilometers northeast of Makkah. In this cave, Prophet Muhammad ﷺ would worship and meditate before his prophethood. Here, the first revelation came to him through Angel Jibril with Allah\'s words: "Read in the name of your Lord who created". The cave is 4 meters long and 1.75 meters wide. Muslims visit it in appreciation of its historical and spiritual significance.'
+                },
+                image: 'https://images.unsplash.com/photo-1590859808308-3d2d9c515b1a?w=1200'
+            },
+            zamzam: {
+                ar: {
+                    title: 'بئر زمزم',
+                    description: 'البئر المباركة الواقعة داخل المسجد الحرام على بعد 20 متراً من الكعبة. تفجرت هذه البئر بأمر الله لإسماعيل عليه السلام وأمه هاجر عندما كانا في الصحراء. قال النبي ﷺ: "ماء زمزم لما شرب له". يُعتبر ماء زمزم من أفضل المياه على وجه الأرض، ولم ينضب منذ آلاف السنين. يشرب منه ملايين الحجاج والمعتمرين سنوياً.'
+                },
+                en: {
+                    title: 'Zamzam Well',
+                    description: 'The blessed well located inside Masjid al-Haram, 20 meters from the Kaaba. This well sprang forth by Allah\'s command for Ismail and his mother Hajar when they were in the desert. The Prophet ﷺ said: "The water of Zamzam is for what it is drunk for". Zamzam water is considered among the finest waters on earth and has never dried up for thousands of years. Millions of pilgrims and Umrah performers drink from it annually.'
+                },
+                image: 'https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?w=1200'
+            },
+            mina: {
+                ar: {
+                    title: 'منى',
+                    description: 'تقع على بعد 7 كيلومترات شرق مكة المكرمة. يقضي الحجاج في منى ثلاثة أيام من أيام التشريق (11، 12، 13 من ذي الحجة). تحتوي على الجمرات الثلاث: الجمرة الصغرى والوسطى والكبرى (جمرة العقبة). يرمي الحجاج الجمرات تذكيراً بموقف النبي إبراهيم مع الشيطان. تتسع منى لأكثر من 3 ملايين حاج، وتحتوي على أكثر من 100,000 خيمة مكيفة.'
+                },
+                en: {
+                    title: 'Mina',
+                    description: 'Located 7 kilometers east of Makkah. Pilgrims spend three days of Tashreeq in Mina (11th, 12th, 13th of Dhul-Hijjah). Contains the three Jamarat: the small, middle, and large Jamarat (Jamarat al-Aqabah). Pilgrims stone the Jamarat in remembrance of Prophet Ibrahim\'s encounter with Satan. Mina accommodates over 3 million pilgrims and contains more than 100,000 air-conditioned tents.'
+                },
+                image: 'https://images.unsplash.com/photo-1569680871300-1e4704db4de0?w=1200'
+            }
+        };
+
+        window.addEventListener('load', () => {
+            if (currentLang === 'en') toggleLanguage();
+            updateNavHistory();
+        });
+
+        function updateNavHistory() {
+            const currentPage = window.location.pathname.split('/').pop();
+            if (navigationHistory[navigationHistory.length - 1] !== currentPage) {
+                navigationHistory.push(currentPage);
+                localStorage.setItem('navHistory', JSON.stringify(navigationHistory));
+            }
+        }
+
+        function goBack() {
+            if (navigationHistory.length > 1) {
+                navigationHistory.pop();
+                const previousPage = navigationHistory[navigationHistory.length - 1];
+                localStorage.setItem('navHistory', JSON.stringify(navigationHistory));
+                window.location.href = previousPage;
+            } else {
+                window.history.back();
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.documentElement;
+            
+            if (currentLang === 'en') {
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                document.querySelector('.lang-text').textContent = 'العربية';
+            } else {
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                document.querySelector('.lang-text').textContent = 'English';
+            }
+            
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+            
+            localStorage.setItem('language', currentLang);
+        }
+
+        function openModal(siteId) {
+            const modal = document.getElementById('modal');
+            const site = sitesData[siteId][currentLang];
+            
+            document.getElementById('modalImage').innerHTML = `<img src="${sitesData[siteId].image}" alt="${site.title}">`;
+            document.getElementById('modalTitle').textContent = site.title;
+            document.getElementById('modalDescription').textContent = site.description;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on outside click
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.site-card').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
